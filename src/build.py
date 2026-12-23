@@ -1,0 +1,32 @@
+# Puts the game together: python3 src/build.py  ->  index.html
+# The cat shapes and toon shading come from extras/meet-the-cats.html, then get the changes below.
+import os,sys
+sys.dont_write_bytecode=True
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+s=open('../extras/meet-the-cats.html',encoding='utf-8').read()
+a=s.index('/* ---------- shared look'); b=s.index('/* ---------- backdrop'); m=s[a:b]
+def r(x,y,n=1):
+    global m
+    assert m.count(x)==n,(m.count(x),x); m=m.replace(x,y)
+r("const G={uTime:{value:0},uPx:{value:.001}};","""const G={uTime:{value:0},uPx:{value:.001},uNight:{value:0},uDusk:{value:0},uLamp:{value:Array.from({length:8},()=>new THREE.Vector4(0,0,0,.001))},uLampC:{value:Array.from({length:8},()=>V(1,1,1))},uLamps:{value:0},uSnow:{value:0}};
+// A warm wash at sunset, moonlit blues at night, and stepped pools of light round the lamps, as in the fish tank.
+const GRADE=/*glsl*/`uniform float uNight,uDusk; uniform vec4 uLamp[8]; uniform vec3 uLampC[8]; uniform int uLamps;
+vec3 grade(vec3 c,vec3 w){ vec3 o=mix(c,c*vec3(1.02,.82,.78)+vec3(.05,.01,.03),uDusk); o=mix(o,c*vec3(.40,.49,.78)+vec3(.02,.04,.11),uNight);
+  if(uNight>.01){ vec3 l=vec3(0.); for(int i=0;i<uLamps;i++){ float q=1.-length(w-uLamp[i].xyz)/uLamp[i].w; if(q>0.) l+=uLampC[i]*(.40*q+.16*smoothstep(0.,.03,q)+.14*smoothstep(.33,.36,q)+.12*smoothstep(.62,.65,q)); } o+=c*min(l,vec3(1.15))*uNight*.62; } return o; }`;""")
+r("uniform float uPx; varying vec3 vN,vP,vV;","uniform float uPx; varying vec3 vN,vP,vV,vW;")
+r("vec4 mv=modelViewMatrix*vec4(p,1.); vN","vec4 mv=modelViewMatrix*vec4(p,1.); vW=(modelMatrix*vec4(p,1.)).xyz; vN")
+r("uCheekR,uGloss,uID; varying vec3 vN,vP,vV; varying vec2 vUv;","uCheekR,uGloss,uID; varying vec3 vN,vP,vV,vW; varying vec2 vUv;\n${GRADE}")
+r("gl_FragColor=vec4(c,1.);","gl_FragColor=vec4(grade(c,vW),1.);")
+r("new THREE.SphereGeometry(1,44,32)","new THREE.SphereGeometry(1,34,24)")
+r("{N:40,M:32,blunt","{N:30,M:24,blunt")
+r("const N=o.N||30,M=o.M||20","const N=o.N||20,M=o.M||14")
+r("new THREE.SphereGeometry(1,26,18)","new THREE.SphereGeometry(1,20,14)")
+r("  case 'stretch':","  case 'scratch': return P([[-L*.62,leg+R*.50,0],[-L*.42,leg+R*1.5,0],[L*.05,leg+R*2.3,0],[L*.30,leg+L*1.75,0]],[L*.34+head*.30,leg+L*1.75+head*.55,0],[0,.10,0],[[L*1.12,leg+L*1.95,z*.8],[L*1.12,leg+L*1.75,-z*.8],[-L*.30,0,z*1.2],[-L*.45,0,-z*1.2]],[[-.40*T,-.05,.04],[-.75*T,-.12,.12],[-1.0*T,.12,.2]]);\n  case 'stretch':")
+r("if(a.kick&&","if(a.paws&&i<2) foot.y+=Math.sin(a.paws*13+i*Math.PI)*.13; if(a.kick&&")
+r("const muzCol=d.coat","const muzCol=d.muz?d.muz:d.coat=='calico'?'#fffaf0':d.coat")
+r("  case 'scratch':","  case 'peek': { const q=R*.86; return P([[-L*.62,q,0],[-L*.3,q+.07,0],[L*.2,q+.06,0],[L*.5,q+.08,0]],[L*.5+head*.26,q+.14+head*.60,0],[0,0,0],[[L*.62,0,z*.7],[L*.62,0,-z*.7],[-L*.10,0,R*.7],[-L*.10,0,-R*.7]],[[-.02*T,-q*.55,.18*T],[.10*T,-q*.72,.34*T],[.44*T,-q*.72,.34*T]],.1); }\ncase 'peekup': { const H=leg*.92+R*1.55; return P([[-L*.52,R*.78,0],[-L*.56,R*1.45,0],[-L*.02,H*.72,0],[L*.12,H,0]],[L*.12+head*.34,H+head*.52,0],[0,0,0],[[L*.42,0,.15],[L*.42,0,-.15],[-L*.05,0,R*.7],[-L*.05,0,-R*.7]],[[-.02*T,-R*.45,.18*T],[.10*T,-R*.60,.34*T],[.44*T,-R*.60,.34*T]]); }\n  case 'ready': { const q=leg*.42+R*.72; return P([[-L*.84,q+R*.16,0],[-L*.3,q+R*.26,0],[L*.35,q-.02,0],[L*.84,q,0]],[L*.84+head*.40,q+head*.52,0],[0,.10,0],[[L*.72,0,z],[L*.72,0,-z],[-L*.42,0,z*1.35],[-L*.42,0,-z*1.35]],[[-.24*T,.12,0],[-.20*T,.48*T,.04],[.04*T,.66*T,.10]]); }\n  case 'eat': { const q=y*.98; return P([[-L*.94,q+.03,0],[-L*.4,q+.06,0],[L*.35,q-.04,0],[L*.88,q-.16,0]],[L*.88+head*.62,leg*.60+head*.52,0],[0,-.42,0],[[L*.62,0,z],[L*.62,0,-z],[-L*.70,0,z],[-L*.70,0,-z]],up,.25); }\n  case 'scratch':")
+r("  #endif\n  gl_FragColor=vec4(grade(c,vW),1.);","  #ifdef FROST\n    if(uSnow>.01&&!(vW.x<1.25&&vW.z<.12&&vW.y<(vW.x>-14.6?7.7:5.25)&&vW.y>-.1)){ float up=(vec4(n,0.)*viewMatrix).y; c=mix(c,vec3(.95,.97,1.)*mix(vec3(.86,.87,.98),vec3(1.),a),smoothstep(.66,.72,up)*uSnow*.95); }\n  #endif\n  #endif\n  gl_FragColor=vec4(grade(c,vW),1.);")
+r("uCheekR,uGloss,uID; varying vec3 vN,vP,vV,vW;","uCheekR,uGloss,uID,uSnow; varying vec3 vN,vP,vV,vW;")
+from cats_patch import apply
+apply(r,None)
+open('../index.html','w',encoding='utf-8').write(open('head.html',encoding='utf-8').read()+open('pre.js',encoding='utf-8').read()+m+open('main.js',encoding='utf-8').read().replace('//SEASONS//',open('seasons.js',encoding='utf-8').read()).replace('//TOYS//',open('toys.js',encoding='utf-8').read()).replace('//DRIFT//',open('drift.js',encoding='utf-8').read()).replace('//BREEDS//',open('breeds.js',encoding='utf-8').read()))

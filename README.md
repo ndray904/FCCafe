@@ -1,0 +1,80 @@
+<p align="center"><img src="thumb.png" alt="Friendly Cat Cafe, a dollhouse cafe full of cartoon cats" width="720"></p>
+
+# Friendly Cat Cafe
+
+A cozy virtual cat cafe that runs in the browser. Soft, toon-shaded cartoon cats live by themselves in a cafe, a play room, a garden and a sunny roof, each with their own personality. There's nothing to win and nothing to lose: it's made for relaxing. It's the sister game to [Friendly Fish Tank](https://github.com/ndray904/FFTank).
+
+## Try it
+
+Open `index.html` in a recent browser. There's nothing to install, but you need an internet connection, because the 3D library and font load from the web.
+
+## What's inside
+
+- **83 cats**, one for every breed and variety on [TICA's list](https://tica.org/ticas-breeds/browse-all-breeds/) apart from its two household entries, all round with big toy eyes: folded and curled ears, bobtails, short legs, curly coats, wrinkly Sphynxes and more
+- **A Breeds book** where you can invite any breed to the garden gate. New cats also turn up by themselves
+- **Cats that go where they please**: they climb shelves and towers, squeeze through the cat flap, stroll the roof, nap, groom, watch the rain and make friends
+- **Six toys to play with together**: a Yarn Ball, Fish Wand, Bouncy Spring, Rainbow Coil, Wind-Up Mouse and Bubbles. Sometimes a cat brings one back to you
+- **Things to arrange** in the cafe, play room and garden, each in three colors
+- **Four seasonal sets** for spring, summer, fall and winter, each with six decorations, two things to wear, petals, fireflies, leaves or snow, and a garland to hang
+- **Paw-print cookies** that cats leave as thank-yous, to spend in the shop. Or set everything to free
+- **Snack time** in the cafe
+- **Light and weather**: day, sunset, night or by the clock, and gentle rain
+- **Cafe sounds and soft music**, all generated live in the browser
+- **Photo mode** with Plain, Print, Postcard and Storybook styles, a Smile! button, and captions that say what is really happening
+- **A cafe diary** that fills itself in with new arrivals, friendships and first times, and keeps your photos and notes
+- **Relax mode**, with a slow wandering camera and a sleep timer
+
+## Controls
+
+| To | Do this |
+|---|---|
+| Zoom | Scroll, pinch, or use + and − |
+| Move the view | Drag |
+| Turn the view | Right-drag, or twist two fingers |
+| Say hello | Tap a cat |
+| Call the cats | Tap the floor |
+| Collect a cookie | Tap it |
+| Move a thing | Tap it, then drag |
+| Throw a toy | Open Toys, then tap a spot or flick |
+| Dangle the Fish Wand | Open Toys, then drag |
+| Move the view while playing | Use two fingers, or right-drag |
+
+## How it's built
+
+The whole game is one page, `index.html`: plain JavaScript with [Three.js](https://threejs.org). The cats, furniture, sounds and music are all made in code, so there are no image, model or audio files. `thumb.png` is only the preview picture.
+
+`index.html` is put together from the files in `src/`, so make changes there and then run:
+
+```
+python3 src/build.py
+```
+
+| File | What it holds |
+|---|---|
+| `src/head.html` | The page, buttons, menus and styles |
+| `src/pre.js` | Setup and small helpers |
+| `src/main.js` | The home, how cats move and spend their days, menus, music, photos, diary and saving |
+| `src/breeds.js` | Every cat: breed, name, colors, personality |
+| `src/cats_patch.py` | Coats, fur, ears, tails and body shapes |
+| `src/seasons.js` | Seasonal decorations and hats |
+| `src/drift.js` | Falling petals, leaves and snow, and garlands |
+| `src/toys.js` | The toys, and how cats play with them |
+| `extras/meet-the-cats.html` | The original character sheet. The build also takes the basic cat shapes and shading from here |
+
+Your cafe is saved in your browser. When the page runs as a Claude artifact, it also saves to your Claude account. This repository holds the game itself, not anybody's saved cafe.
+
+### Tests
+
+The tests open the game in a pretend phone and play it. Pictures go to `tests/out`.
+
+```
+npm install
+npx playwright install chromium
+npm test
+```
+
+To run a different one, use `node tests/run.js tests/toys.js`, or any other file in `tests/`.
+
+## Credits
+
+Imagined and directed by ndray904, and built with Claude.
