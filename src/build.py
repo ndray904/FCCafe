@@ -29,4 +29,6 @@ r("  #endif\n  gl_FragColor=vec4(grade(c,vW),1.);","  #ifdef FROST\n    if(uSnow
 r("uCheekR,uGloss,uID; varying vec3 vN,vP,vV,vW;","uCheekR,uGloss,uID,uSnow; varying vec3 vN,vP,vV,vW;")
 from cats_patch import apply
 apply(r,None)
+import style
+style.apply(r)
 open('../index.html','w',encoding='utf-8').write(open('head.html',encoding='utf-8').read()+open('pre.js',encoding='utf-8').read()+m+open('main.js',encoding='utf-8').read().replace('//SEASONS//',open('seasons.js',encoding='utf-8').read()).replace('//TOYS//',open('toys.js',encoding='utf-8').read()).replace('//DRIFT//',open('drift.js',encoding='utf-8').read()).replace('//BREEDS//',open('breeds.js',encoding='utf-8').read()))
