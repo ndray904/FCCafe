@@ -35,9 +35,9 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 | Call the cats | Tap the floor |
 | Collect a cookie | Tap it |
 | Move a thing | Tap it, then drag |
-| Throw a toy | Open Toys, then tap a spot or flick |
-| Dangle the Fish Wand | Open Toys, then drag |
-| Move the view while playing | Use two fingers, or right-drag |
+| Throw a toy | Open Toys, then tap a spot, or grab the toy and flick |
+| Dangle the Fish Wand | Open Toys, then drag the fish, or tap a spot |
+| Move the view while playing | Drag anywhere except the toy |
 
 ## How it's built
 
