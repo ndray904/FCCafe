@@ -37,6 +37,7 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 | Move a thing | Tap it, then drag |
 | Throw a toy | Open Toys, then tap a spot, or grab the toy and flick |
 | Play with the Fish Wand | Open Toys, then hold the stick and move it. The fish trails behind |
+| Take a toy outside | While playing, tap Garden or Roof. Toys stay where you take them out |
 | Move the view while playing | Drag anywhere except the toy or the stick |
 
 ## How it's built
