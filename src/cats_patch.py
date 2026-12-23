@@ -135,3 +135,5 @@ const EARS={mid:{top:.56,out:earOf(.30,.56),in:innOf(.17,.40)},small:{top:.42,ou
  curl:{top:.5,out:bend(earOf(.32,.66,1),1.25,.10),in:bend(innOf(.19,.50),1.25,.10)},fold:{top:.2,x:-.06,y:.80,z:.47,out:()=>earOf(.31,.50,1)().rotateZ(-1.86)}};""")
     r("e.ear.rotation.x=e.s*(.34","e.ear.rotation.x=e.s*(d.ears=='huge'?.46:.34")
     r("return g; }),'flat',d.col[1]); body.add(c.ruff);","return g; }),'flat',d.coat=='mitted'?'#ffffff':['point','van','calico'].includes(d.coat)?d.col[0]:d.col[1]); body.add(c.ruff);")
+    # legs keep their length: a paw reaches about as far as the leg is long, whatever it is aimed at
+    r("at.z+=q.s*p.R*.50*(c.name=='curl'?.3:1); const len=at.distanceTo(foot);","at.z+=q.s*p.R*.50*(c.name=='curl'?.3:1); { const most=(p.leg+p.R*.55)*(a.paw&&i==a.paw.i?1.22-.02*a.paw.k:1.55), d=foot.distanceTo(at); if(d>most) foot.sub(at).multiplyScalar(most/d).add(at); } const len=at.distanceTo(foot);")

@@ -28,8 +28,8 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 
 | To | Do this |
 |---|---|
-| Zoom | Scroll, pinch, or use + and − |
-| Move the view | Drag |
+| Zoom | Scroll, pinch, or use + and −. Or hold one finger still and move another up or down |
+| Move the view | Drag. Or hold one finger still and move another left or right |
 | Turn the view | Right-drag, or twist two fingers |
 | Say hello | Tap a cat |
 | Call the cats | Tap the floor |
