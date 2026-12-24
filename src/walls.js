@@ -1,4 +1,5 @@
 /* ---------- cozy things on the walls. Each is built flat, facing you (x across, y up, z out from the wall), then hung in place. ---------- */
+const VINES=[]; // trailing plants low enough for a cat to bat: where they hang, where to stand and which way to face
 const WALLS=[]; // the parts that stick out, so furniture keeps clear of them
 (function dressWalls(){ const wood='#f7cf98', dark='#c08a62', ink='#5a3350', cream='#fff8ec', pink='#ff9fc0', lilac='#c79cf0', gold='#ffd166', mint='#a9dcc3', sky='#8fcdee', leaf=['#7cc862','#93d672','#a9e27f'], out={}, sticks=[];
   const orb=(x,y,z,r,c,sx=1,sy=1,sz=1)=>[new THREE.SphereGeometry(r,r<.1?6:r<.2?8:14,r<.1?4:r<.2?6:9).scale(sx,sy,sz).translate(x,y,z),c]; // small and many, so kept simple
@@ -45,7 +46,7 @@ const WALLS=[]; // the parts that stick out, so furniture keeps clear of them
   { const L=[...face(0,2.35,.08,.27,cream),rope(-.9,.9,3.55,.35,.07,'#e8a85a'),...along(-.9,.9,3.55,.35,5,(x,y,i)=>[star(x,y-.16,.05,.15,i%2?'#ffe9a3':gold)])]; hang(L,-E,XW-.10,-.95); }
 
   // cafe, left wall: a cake shelf, cups on hooks and sweet pictures
-  { const L=[...shelf(-1.0,2.65,2.0),...cake(-1.7,2.86,.18,.20,pink),...cake(-1.25,2.86,.18,.20,'#fff3dc'),...jar(-.78,2.65,.18,mint),...jar(-.40,2.65,.18,lilac),...plant(-.15,2.65,.18,sky,.12),...leaves(-2.0,2.68,6,.85,-.4),
+  { const L=[...shelf(-1.0,2.65,2.0),...cake(-1.7,2.86,.18,.20,pink),...cake(-1.25,2.86,.18,.20,'#fff3dc'),...jar(-.78,2.65,.18,mint),...jar(-.40,2.65,.18,lilac),...plant(-.15,2.65,.18,sky,.12),
       box(.75,2.65,2.95,3.10,0,.07,dark,.03),...[0,1,2,3].flatMap(i=>{ const x=1.0+i*.47; return [cyl(x,2.82,2.98,.12,.012,.012,ink,5),...mug(x-.05,2.60,.14,[pink,sky,gold,mint][i])]; }),
       ...frame(-1.6,3.85,.9,.85,cream,'#ffdfe9',cup(-1.65,3.83,.13,.25,sky)),...oval(-.55,3.85,.38,gold,'#fff6ea',[heart(-.55,3.88,.10,.19,'#ff7f9f')]),...frame(.45,3.85,.85,.85,lilac,'#fff6dd',cake(.45,3.80,.13,.24,gold)),...frame(1.75,3.85,1.2,.85,wood,'#eaf6ff',[...face(1.5,3.78,.12,.19,'#ffb27a'),...face(2.0,3.78,.12,.19,'#9d92b8')])];
     hang(L,E,XC+.10,-4.6); }
@@ -55,6 +56,10 @@ const WALLS=[]; // the parts that stick out, so furniture keeps clear of them
   { const L=[...oval(0,3.25,.46,pink,cream,cup(-.05,3.25,.13,.28,lilac)),...leaves(-.62,3.75,7,.9,-.3),...leaves(.62,3.75,7,.9,.3),...along(-.7,.7,3.85,-.12,6,(x,y,i)=>[orb(x,y,.12,.15,leaf[i%3],1.1,.9,.6),orb(x+.05,y+.02,.22,.06,i%2?pink:cream)])]; hang(L,-E,XL-.10,DZ); }
   { const L=[...shelf(-.2,2.75,1.8),...cup(-.75,2.86,.18,.24,cream),...jar(-.30,2.75,.18,gold),...books(.0,2.75,[pink,mint,lilac]),...plant(.52,2.75,.18,pink),...leaves(.68,2.80,6,.85,.5),...frame(-.7,3.95,.9,.95,gold,'#ffe9f1',face(-.7,3.90,.12,.24,'#fff')),...frame(.4,3.95,.85,.95,mint,cream,paw(.4,3.97,.12,.26,'#ff9fb5'))]; hang(L,-E,XL-.10,-6.8); }
   { const L=[...frame(0,2.7,.85,1.0,lilac,'#fff6dd',yarn(0,2.7,.12,.27,sky)),...oval(0,3.85,.36,wood,'#ffe6ef',[star(0,3.85,.10,.19,gold)])]; hang(L,-E,XL-.10,-1.35); }
+
+  const vine=(x,y,z,n,yaw,stand)=>{ const seg=[], per=Math.ceil(n/3); let up=home, h=0; for(let j=0;j<3;j++){ const L=[], g=new THREE.Group(); g.position.set(0,j?-per*.155:0,0); for(let i=0;i<per;i++){ const q=j*per+i; L.push(orb(.02*Math.sin(q*2.1),-i*.155,.10*Math.sin(q*1.9),.13*(1-.25*q/n),leaf[q%3],.75,.95,1.15)); if(q%4==2) L.push(orb(.08*Math.sign(stand[1]-x),-i*.155+.03,.10*Math.sin(q*1.9),.05,q%8==2?pink:cream)); } g.add(kit(L)); up.add(g); up=g; seg.push(g); } seg[0].position.set(x,y,z); VINES.push({x,z,seg,yaw,stand,a:0,v:0,lag:0,tip:V(x,1,z)}); };
+  vine(XC+.36,2.62,-2.6,12,Math.PI,['cafe',XC+1.02,-2.6]);
+  hang([box(-.04,.04,3.38,3.46,0,.36,dark,.02),box(-.05,.05,3.18,3.50,0,.05,dark,.02),...[-1,0,1].map(s=>[new THREE.TubeGeometry(new THREE.LineCurve3(V(0,3.38,.32),V(s*.17,2.84,.28+(s?0:.12))),2,.010,4),'#fff3dc']),...pot(0,2.62,.28,lilac,.20),...[[-.14,.10],[.14,.10],[0,.18],[-.05,.02],[.09,.0]].map(([a,b],i)=>orb(a,2.98+b,.28+(i>2?.10:0),.15,leaf[i%3],1.1,.95,1))],-E,XW-.10,-3.55); vine(XW-.44,2.92,-3.55,13,0,['room',XW-1.12,-3.55]);
 
   // garden side of the home: a shuttered window with flowers, climbing roses, a bird house and a lantern
   { const L=[...windowBox(-.4,3.6,1.3,1.35,lilac),box(-1.25,.45,4.44,4.54,0,.42,pink,.03)]; for(let i=0;i<6;i++) L.push(orb(-1.1+i*.28,4.42,.36,.16,i%2?cream:pink,1,.8,.5)); hang(L,E,XW+.10,-8.3); }
