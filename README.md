@@ -16,6 +16,7 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 - **Six toys to play with together**: a Yarn Ball, Fish Wand, Bouncy Spring, Rainbow Coil, Wind-Up Mouse and Bubbles. Sometimes a cat brings one back to you
 - **Things to arrange** in the cafe, play room and garden, each in three colors
 - **Baking**: a movable little oven, twelve treats, six icings and six toppings. Stir with a finger, watch them rise, decorate, and serve. Every cat has one favorite treat to discover. Nothing can burn, and it waits if you leave
+- **A safety net**: if one small part goes wrong, the rest carries on, and a short technical note is kept with the save (`trouble`) so it can be fixed
 - **Four seasonal sets** for spring, summer, fall and winter, each with six decorations, two things to wear, petals, fireflies, leaves or snow, and a garland to hang
 - **Paw-print cookies** that cats leave as thank-yous, to spend in the shop. Or set everything to free
 - **Snack time** in the cafe
@@ -36,6 +37,7 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 | Call the cats | Tap the floor |
 | Collect a cookie | Tap it |
 | Move a thing | Press and hold it until it shakes, then drag. Go toward the edge of the screen and the view comes along |
+| Bake | Press and hold the oven, then tap Bake (or Bake a Treat in My Cafe) |
 | Move a wall piece | Press and hold it, or choose Decorate the Walls in My Cafe, then drag it along the wall |
 | Put a photo in a frame | Select the frame in the wall view and tap Add Photo |
 | Throw a toy | Open Toys, then tap a spot, or grab the toy and flick |

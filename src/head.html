@@ -336,10 +336,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .page li.pict .rub{right:auto;left:-14px;top:-14px;z-index:2;background:#fffaf5;box-shadow:0 0 0 2px #e7cfe9}
 
 /* baking */
-#bakebtn{position:fixed;left:16px;bottom:16px;display:flex;align-items:center;gap:7px;background:#fffaf5;border-radius:26px;padding:6px 18px 6px 12px;font-size:18px;min-height:52px;box-shadow:0 0 0 2.5px #e7cfe9,0 4px 14px #7a3f6326;transition:opacity .8s}
-#bakebtn[hidden]{display:none}#bakebtn svg{width:28px;height:28px}
-.compact #bakebtn{left:10px;bottom:88px}.compact.side #bakebtn{bottom:10px;left:10px;padding:6px 14px 6px 10px;font-size:16px}
-.away #bakebtn,.relaxing #bakebtn,.photo #bakebtn,.titled #bakebtn{opacity:0;pointer-events:none}
+#oventag{position:fixed;translate:-50% -100%;display:flex;gap:6px;background:#fffaf5;border-radius:28px;padding:6px;box-shadow:0 0 0 2.5px #e7cfe9,0 5px 16px #7a3f6340;animation:tagin .28s cubic-bezier(.3,1.6,.5,1)}
+#oventag[hidden]{display:none}#oventag::after{content:"";position:absolute;left:50%;bottom:-9px;width:18px;height:18px;margin-left:-9px;background:#fffaf5;rotate:45deg;border-radius:0 0 5px 0;box-shadow:2.5px 2.5px 0 #e7cfe9;z-index:-1}
+#oventag .btn{display:flex;align-items:center;gap:7px;min-height:50px;font-size:18px;padding:5px 18px;position:relative}#oventag svg{width:27px;height:27px}
+@keyframes tagin{from{scale:.5;opacity:0}}.gentle #oventag{animation:none}
 .baking #views,.baking #cam,.baking #purse,.baking #toast{visibility:hidden}
 #bakepad{position:fixed;inset:0;touch-action:none;cursor:grab}
 #bake{position:fixed;left:50%;bottom:16px;translate:-50% 0;width:min(470px,calc(100% - 16px));background:var(--paper);border-radius:28px;padding:10px 12px 12px;box-shadow:0 0 0 2.5px #e7cfe9,0 4px 14px #7a3f6326}
@@ -372,7 +372,7 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <div id="wallbar" role="group" aria-label="Decorate the wall" hidden><strong></strong><button class="btn" id="wphoto" hidden>Add Photo</button><button class="btn" id="wstore" hidden>Put Away</button><button class="btn" id="wadd">Add Something</button><button class="btn hot" id="wdone">Done</button></div>
 <div id="pick" role="dialog" aria-modal="true" aria-label="Choose a picture for this frame" hidden><div><header><b>Choose a Picture</b><button class="btn" id="pickx" aria-label="Close">×</button></header><div id="pickbody"></div></div></div>
 <div id="edit" role="group" aria-label="Move a thing" hidden><strong></strong><button class="btn z" id="tl" aria-label="Turn left">↺</button><button class="btn z" id="tr" aria-label="Turn right">↻</button><button class="btn" id="store">Put Away</button><button class="btn hot" id="done">Done</button></div>
-<button class="btn" id="bakebtn" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.600 13.500h12.800l-1.700 6.700H7.300z"/><path d="M5.200 13.300c-1.900-2.600.1-5 2.300-5C8 5.600 10 4.600 12 4.600s4 1 4.500 3.700c2.200 0 4.200 2.400 2.300 5"/><path d="M10 13.700l.500 6.300M14 13.700l-.500 6.300"/></svg>Bake</button>
+<div id="oventag" role="group" aria-label="Little Oven" hidden><button class="btn hot" id="bakebtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.600 13.500h12.800l-1.700 6.700H7.300z"/><path d="M5.200 13.300c-1.900-2.600.1-5 2.300-5C8 5.600 10 4.600 12 4.600s4 1 4.500 3.700c2.200 0 4.200 2.400 2.300 5"/><path d="M10 13.700l.500 6.300M14 13.700l-.500 6.300"/></svg>Bake</button><button class="btn" id="movebtn">Move</button></div>
 <div id="bakepad" aria-hidden="true" hidden></div><div id="bake" role="group" aria-label="Baking" hidden><div class="top"><div><strong></strong><p role="status"></p></div><button class="btn hot" id="bakego"></button><button class="btn" id="bakex" aria-label="Leave the kitchen">×</button></div><div id="bakebody"></div></div>
 <div id="toys" role="group" aria-label="Toys" hidden><div class="top"><div><strong></strong><p></p></div><button class="btn hot" id="toydone">Done</button></div><div class="grid"></div></div>
 <div id="mist"></div><div id="dim"></div>
