@@ -34,7 +34,7 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 | Say hello | Tap a cat |
 | Call the cats | Tap the floor |
 | Collect a cookie | Tap it |
-| Move a thing | Tap it, then drag |
+| Move a thing | Press and hold it until it shakes, then drag. Go toward the edge of the screen and the view comes along |
 | Throw a toy | Open Toys, then tap a spot, or grab the toy and flick |
 | Play with the Fish Wand | Open Toys, then hold the stick and move it. The fish trails behind |
 | Take a toy outside | While playing, tap Garden or Roof. Toys stay where you take them out |

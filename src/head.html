@@ -112,6 +112,8 @@ body:not(.compact).open #cam{right:448px}body:not(.compact).open #purse{display:
 .love{position:fixed;margin:-18px;font-size:32px;line-height:1;color:#ff7f9f;text-shadow:0 0 3px #7a1f45,0 1px 0 #7a1f45;pointer-events:none;animation:up 1.5s ease-out both}
 @keyframes up{from{transform:scale(.3)}30%{transform:translateY(-16px) scale(1.1)}to{transform:translateY(-64px);opacity:0}}
 .rip{position:fixed;width:84px;height:84px;margin:-42px;border-radius:50%;border:5px solid #fff;pointer-events:none;animation:rip .9s ease-out both}
+.press{position:fixed;width:96px;height:96px;margin:-48px;border-radius:50%;border:6px solid #ff9dbb;box-shadow:0 0 0 2px #fff,inset 0 0 0 2px #fff;pointer-events:none;opacity:0;animation:press .27s ease-in .11s both}
+@keyframes press{from{transform:scale(1.45);opacity:0}to{transform:scale(.85);opacity:.95}}
 @keyframes rip{from{transform:scale(.1);opacity:.9}to{transform:scale(1);opacity:0}}
 #msg{position:fixed;inset:44% 24px auto;text-align:center;font-weight:700;margin:0}
 #meet{position:fixed;inset:0;z-index:7;display:grid;place-items:center;padding:16px;background:#3a1d3f66;overflow:auto}
