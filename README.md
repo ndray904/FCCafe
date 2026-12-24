@@ -57,6 +57,7 @@ python3 src/build.py
 | `src/main.js` | The home, how cats move and spend their days, menus, music, photos, diary and saving |
 | `src/breeds.js` | Every cat: breed, name, colors, personality |
 | `src/cats_patch.py` | Coats, fur, ears, tails and body shapes |
+| `src/cozy.js` | The living counter, the door bell and rainy days |
 | `src/walls.js` | Pictures, shelves, plants, lanterns and flowers on the walls |
 | `src/style.py` | The art style: warm outlines, soft shading, highlights and wallpaper |
 | `src/seasons.js` | Seasonal decorations and hats |

@@ -31,4 +31,8 @@ from cats_patch import apply
 apply(r,None)
 import style
 style.apply(r)
-open('../index.html','w',encoding='utf-8').write(open('head.html',encoding='utf-8').read()+open('pre.js',encoding='utf-8').read()+m+open('main.js',encoding='utf-8').read().replace('//SEASONS//',open('seasons.js',encoding='utf-8').read()).replace('//TOYS//',open('toys.js',encoding='utf-8').read()).replace('//DRIFT//',open('drift.js',encoding='utf-8').read()).replace('//WALLS//',open('walls.js',encoding='utf-8').read()).replace('//BREEDS//',open('breeds.js',encoding='utf-8').read()))
+r("uNight:{value:0},uDusk:{value:0},","uNight:{value:0},uDusk:{value:0},uCozy:{value:0},")
+r("const GRADE=/*glsl*/`uniform float uNight,uDusk;","const GRADE=/*glsl*/`uniform float uNight,uDusk,uCozy;")
+r("  if(uNight>.01){ vec3 l=vec3(0.);","  // on a rainy day it is softly grey outside and a little dim indoors, so the lamps come on\n  o=mix(o,o*vec3(.86,.85,.93),uCozy);\n  if(uNight+uCozy>.01){ vec3 l=vec3(0.);")
+r("o+=c*min(l,vec3(1.15))*uNight*.62;","o+=c*min(l,vec3(1.15))*(uNight*.62+uCozy*.26);")
+open('../index.html','w',encoding='utf-8').write(open('head.html',encoding='utf-8').read()+open('pre.js',encoding='utf-8').read()+m+open('main.js',encoding='utf-8').read().replace('//SEASONS//',open('seasons.js',encoding='utf-8').read()).replace('//TOYS//',open('toys.js',encoding='utf-8').read()).replace('//DRIFT//',open('drift.js',encoding='utf-8').read()).replace('//COZY//',open('cozy.js',encoding='utf-8').read()).replace('//WALLS//',open('walls.js',encoding='utf-8').read()).replace('//BREEDS//',open('breeds.js',encoding='utf-8').read()))
