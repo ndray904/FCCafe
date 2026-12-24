@@ -279,10 +279,45 @@ input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;b
 input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#d9c3f2}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-8px;border-radius:50%;background:#ff9dbb;border:3px solid #fff;box-shadow:0 0 0 2px #5a3350}
 input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#ff9dbb;border:3px solid #fff;box-shadow:0 0 0 2px #5a3350}
+/* title screen: soft-toy letters over the live garden, as in the fish tank */
+#title{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,2vh,20px);padding:16px;text-align:center;cursor:pointer;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;--fs:min(17.2vw,23vh,150px);background:radial-gradient(ellipse 78% 60% at 50% 44%,#fff3fbb0,#fff3fb00)}
+.night #title{background:radial-gradient(ellipse 78% 60% at 50% 44%,#4a2f7a99,#4a2f7a00)}
+.loading #title{background:linear-gradient(#cdd3fb,#ffe3ee 62%,#cdeab8 62.2%,#b5dc98)}
+#logo{position:relative;margin:0;line-height:0}
+#logo svg{display:block;width:min(94vw,calc(var(--fs)*5.6));overflow:visible}
+#snooze{position:absolute;inset:auto;left:40.6%;bottom:75%;width:16.5%;height:auto;cursor:pointer;touch-action:auto;transform-origin:50% 100%;animation:breathe 3.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.025,1.06)}}
+.lt{animation:bob 3.4s ease-in-out calc(var(--n)*-.31s) infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(1.8deg)}}
+#pals{display:flex;align-items:flex-end;justify-content:center;gap:calc(var(--fs)*.06);height:calc(var(--fs)*1.12);margin-top:calc(var(--fs)*-.02)}
+#pals canvas{position:static;inset:auto;width:auto;height:100%;max-width:calc(var(--fs)*1.4);object-fit:contain;filter:drop-shadow(0 4px 6px #5a335040);cursor:pointer;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite;touch-action:auto}
+#pals canvas+svg+canvas{animation-delay:-2s}
+#pals svg{flex:none;width:calc(var(--fs)*.36);align-self:center;animation:beat 1.9s ease-in-out infinite;overflow:visible}
+@keyframes sway{50%{transform:scale(1.02,.975) rotate(-2deg)}}
+@keyframes beat{0%,60%,100%{transform:scale(1)}20%{transform:scale(1.16)}40%{transform:scale(1.03)}}
+#title p{margin:0;font-weight:700;font-size:clamp(16px,2.2vw,20px);line-height:1.35;max-width:min(520px,92vw);padding:5px 18px;border-radius:18px;background:var(--paper);color:var(--ink);overflow-wrap:anywhere;text-wrap:balance}
+#comein{min-height:60px;padding:8px 40px 6px;border-radius:32px;font-size:26px;font-weight:800;background:#ff9dbb;color:#4f1433;box-shadow:0 5px 0 #d5668f}
+#comein:active{translate:0 3px;box-shadow:0 2px 0 #d5668f}
+#comein:disabled{opacity:1;background:var(--paper);color:var(--ink);box-shadow:none;font-size:20px}
+#title small{position:absolute;left:12px;right:12px;bottom:max(14px,env(safe-area-inset-bottom));font-size:16px;font-weight:700;line-height:1.3;color:#5a3350;text-shadow:0 0 5px #fffaf5,0 0 5px #fffaf5,0 0 10px #fffaf5}
+.night #title small{color:#fffaf5;text-shadow:0 0 5px #3b2560,0 0 5px #3b2560,0 0 10px #3b2560}
+.titled #bar,.titled #views,.titled #cam,.titled #purse,.titled #toast,.titled #msg,.titled .gain{visibility:hidden}
+.titled.stuck #msg{visibility:visible;z-index:31}.stuck #title{display:none}
+#title.go{pointer-events:none;opacity:0;transition:opacity .75s ease-in}
+#title.go #logo{transform:translateY(-14vh) scale(1.12);transition:transform .8s ease-in}
+#title.go #pals canvas:first-child{animation:none;transform:translateX(-60vw);transition:transform .8s ease-in}
+#title.go #pals canvas:last-child{animation:none;transform:translateX(60vw);transition:transform .8s ease-in}
+.gentle #title *{animation:none}
+@media(prefers-reduced-motion:reduce){#title *{animation:none}}
+@media(max-height:640px){#title{padding-bottom:46px}}
+@media(max-height:560px) and (orientation:landscape){#title{padding-bottom:16px}#title small{right:auto;max-width:26vw;text-align:left;text-wrap:balance}}
+@media(max-height:430px){#title p,#snooze{display:none}#title{--fs:min(12vw,25vh)}}
+@media(max-width:600px) and (min-height:560px){#title{gap:20px}#pals{height:calc(var(--fs)*1.9)}#pals canvas{max-width:calc(var(--fs)*2.2)}#pals svg{width:calc(var(--fs)*.55)}}
 </style>
 </head>
-<body>
+<body class="titled loading">
 <canvas id="c" role="img" aria-label="Cartoon cats living in a cafe, play room, garden and roof"></canvas>
+<!--TITLE-->
 <p id="msg">Opening the cat flap…</p>
 <div id="views" role="group" aria-label="Look at"><button class="btn" data-view="all">All</button><button class="btn" data-view="cafe">Cafe</button><button class="btn" data-view="in">Play</button><button class="btn" data-view="garden">Garden</button><button class="btn" data-view="roof">Roof</button></div>
 <p id="purse"><svg class="ck" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#e8b06c" stroke="#8a5434" stroke-width="1.8"/><g fill="#8a5434"><ellipse cx="12" cy="14.8" rx="3.7" ry="3"/><circle cx="6.9" cy="11" r="1.7"/><circle cx="10" cy="7.9" r="1.7"/><circle cx="14" cy="7.9" r="1.7"/><circle cx="17.1" cy="11" r="1.7"/></g></svg><span id="count">0</span><span hidden> cookies</span></p>

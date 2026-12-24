@@ -57,6 +57,8 @@ python3 src/build.py
 | `src/main.js` | The home, how cats move and spend their days, menus, music, photos, diary and saving |
 | `src/breeds.js` | Every cat: breed, name, colors, personality |
 | `src/cats_patch.py` | Coats, fur, ears, tails and body shapes |
+| `src/title.js`, `src/title.html`, `src/logo.py` | The title screen and its letters |
+| `src/visitors.js` | Butterflies, the birdhouse bird, the hedgehog and the snail |
 | `src/moments.js` | Cat piles, kneading, washing friends, dreams and swinging plants |
 | `src/cozy.js` | The living counter, the door bell and rainy days |
 | `src/walls.js` | Pictures, shelves, plants, lanterns and flowers on the walls |
