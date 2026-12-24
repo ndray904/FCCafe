@@ -35,6 +35,8 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 | Call the cats | Tap the floor |
 | Collect a cookie | Tap it |
 | Move a thing | Press and hold it until it shakes, then drag. Go toward the edge of the screen and the view comes along |
+| Move a wall piece | Press and hold it, or choose Decorate the Walls in My Cafe, then drag it along the wall |
+| Put a photo in a frame | Select the frame in the wall view and tap Add Photo |
 | Throw a toy | Open Toys, then tap a spot, or grab the toy and flick |
 | Play with the Fish Wand | Open Toys, then hold the stick and move it. The fish trails behind |
 | Take a toy outside | While playing, tap Garden or Roof. Toys stay where you take them out |
@@ -59,6 +61,7 @@ python3 src/build.py
 | `src/cats_patch.py` | Coats, fur, ears, tails and body shapes |
 | `src/title.js`, `src/title.html`, `src/logo.py` | The title screen and its letters |
 | `src/visitors.js` | Butterflies, the birdhouse bird, the hedgehog and the snail |
+| `src/decor.js` | Wall pieces, photos in frames, wallpaper and the face-on wall view |
 | `src/moments.js` | Cat piles, kneading, washing friends, dreams and swinging plants |
 | `src/cozy.js` | The living counter, the door bell and rainy days |
 | `src/walls.js` | Pictures, shelves, plants, lanterns and flowers on the walls |
