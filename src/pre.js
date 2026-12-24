@@ -4,7 +4,7 @@ let THREE,mergeGeometries,RoundedBoxGeometry;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)], msg=$('#msg');
 try{ THREE=await import('three'); ({mergeGeometries}=await import('three/addons/utils/BufferGeometryUtils.js')); ({RoundedBoxGeometry}=await import('three/addons/geometries/RoundedBoxGeometry.js')); }catch(e){ document.body.classList.add('stuck'); msg.textContent='The 3D library could not load. Check your connection and reload.'; throw e; }
 let renderer;
-try{ renderer=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true}); }catch(e){ document.body.classList.add('stuck'); msg.textContent='This browser has 3D graphics turned off, so the cats cannot be drawn.'; throw e; }
+try{ renderer=new THREE.WebGLRenderer({canvas:$('#c'),antialias:true}); renderer.debug.checkShaderErrors=false; }catch(e){ document.body.classList.add('stuck'); msg.textContent='This browser has 3D graphics turned off, so the cats cannot be drawn.'; throw e; }
 // Colours are authored directly in screen space, so skip colour conversion (as in Friendly Fish Tank).
 THREE.ColorManagement.enabled=false; renderer.outputColorSpace=THREE.LinearSRGBColorSpace;
 /* motion: 1 is lively, .35 is gentle. Follows the device unless the person chooses, and that choice stays on this device. */

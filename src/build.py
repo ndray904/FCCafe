@@ -34,7 +34,8 @@ style.apply(r)
 r("uNight:{value:0},uDusk:{value:0},","uNight:{value:0},uDusk:{value:0},uCozy:{value:0},uPaperA:{value:0},uPaperB:{value:1},")
 r("const GRADE=/*glsl*/`uniform float uNight,uDusk;","const GRADE=/*glsl*/`uniform float uNight,uDusk,uCozy;")
 r("  if(uNight>.01){ vec3 l=vec3(0.);","  // on a rainy day it is softly grey outside and a little dim indoors, so the lamps come on\n  o=mix(o,o*vec3(.86,.85,.93),uCozy);\n  if(uNight+uCozy>.01){ vec3 l=vec3(0.);")
-r("o+=c*min(l,vec3(1.15))*uNight*.62;","vec3 dim=o; o+=c*min(l,vec3(1.15))*(uNight*.62+uCozy*.26); o=max(dim,min(o,c*vec3(1.02,.965,.955)+.01));") # lamplight brightens things up to their own daytime color, and no further
+r("l+=uLampC[i]*(.40*q+.16*smoothstep(0.,.03,q)+.14*smoothstep(.33,.36,q)+.12*smoothstep(.62,.65,q));","l+=uLampC[i]*.82*smoothstep(0.,.8,q);") # soft pools of light that melt into each other
+r("o+=c*min(l,vec3(1.15))*uNight*.62;","vec3 dim=o; o+=c*1.25*(1.-exp(-1.15*l))*(uNight*.62+uCozy*.26); o=max(dim,min(o,c*vec3(1.02,.965,.955)+.01));") # lamplight brightens things up to their own daytime color, and no further
 r("if(a.paws&&i<2) foot.y","if(a.knead&&i<2){ const q=Math.sin((a.kt||0)+i*Math.PI); foot.y+=Math.max(0,q)*.13*a.knead; foot.x+=q*.05*a.knead; } if(a.twitch&&i<2) foot.x+=Math.sin(t*19+i*2)*.022*a.twitch*Math.max(0,Math.sin(t*2.3+i)); if(a.paws&&i<2) foot.y")
 r("  case 'belly':","  case 'knead': { const q=leg*.62+R*.70; return P([[-L*.86,q+R*.10,0],[-L*.35,q+R*.22,0],[L*.32,q+.02,0],[L*.80,q-.02,0]],[L*.80+head*.42,q+head*.42,0],[0,-.16,0],[[L*.94,.0,z*.8],[L*.94,.0,-z*.8],[-L*.46,0,z*1.3],[-L*.46,0,-z*1.3]],[[-.34*T,.02,0],[-.60*T,.12,.10],[-.80*T,.34,.16]],.3); }\n  case 'belly':")
 r("uCheekR,uGloss,uID,uSnow;","uCheekR,uGloss,uID,uSnow,uPaperA,uPaperB;")
