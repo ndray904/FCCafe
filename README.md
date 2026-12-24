@@ -16,6 +16,9 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 - **Six toys to play with together**: a Yarn Ball, Fish Wand, Bouncy Spring, Rainbow Coil, Wind-Up Mouse and Bubbles. Sometimes a cat brings one back to you
 - **Things to arrange** in the cafe, play room and garden, each in three colors
 - **Baking**: a movable little oven, twelve treats, six icings and six toppings. Stir with a finger, watch them rise, decorate, and serve. Every cat has one favorite treat to discover. Nothing can burn, and it waits if you leave
+- **Birthdays**: every cat has a day you can change. Throw a party with hats, balloons and confetti, with or without a cake baked in your oven
+- **Keepsakes**: cats carry you 24 different little gifts, kept in an album and shown on a wall shelf
+- **Kitten days**: a basket of kittens visits for about 12 minutes, and the older cats look after them
 - **A safety net**: if one small part goes wrong, the rest carries on, and a short technical note is kept with the save (`trouble`) so it can be fixed
 - **Four seasonal sets** for spring, summer, fall and winter, each with six decorations, two things to wear, petals, fireflies, leaves or snow, and a garland to hang
 - **Paw-print cookies** that cats leave as thank-yous, to spend in the shop. Or set everything to free
@@ -65,6 +68,7 @@ python3 src/build.py
 | `src/title.js`, `src/title.html`, `src/logo.py` | The title screen and its letters |
 | `src/visitors.js` | Butterflies, the birdhouse bird, the hedgehog and the snail |
 | `src/decor.js` | Wall pieces, photos in frames, wallpaper and the face-on wall view |
+| `src/joys.js` | Birthdays, keepsakes and kitten days |
 | `src/oven.js` | The oven, treats, baking steps and favorite treats |
 | `src/moments.js` | Cat piles, kneading, washing friends, dreams and swinging plants |
 | `src/cozy.js` | The living counter, the door bell and rainy days |

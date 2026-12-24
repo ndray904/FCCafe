@@ -358,6 +358,18 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 #bake[data-step=rise] .top{padding-bottom:0}
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo .btn{width:100%;margin:0 0 10px;padding-left:6px;padding-right:6px}
 .compact.side #bake{left:auto;right:8px;bottom:auto;top:8px;max-height:calc(100% - 16px);translate:none;width:min(330px,46%);overflow:auto}.compact.side #bake[data-step=pick] .grid{grid-template-columns:repeat(4,minmax(0,1fr))}.compact.side #bake p{min-height:0}
+
+/* birthdays, keepsakes and kittens */
+#party{position:fixed;inset:0;z-index:7;display:grid;place-items:center;padding:16px;background:#3a1d3f66;overflow:auto}#party[hidden]{display:none}
+#party article{position:relative;display:grid;justify-items:center;gap:8px;width:min(370px,100%);padding:20px 20px 18px;border-radius:30px;background:var(--paper);text-align:center;box-shadow:0 0 0 2.5px #e7cfe9,0 6px 26px #7a3f6333}
+#party canvas{position:static;width:140px;height:140px;border-radius:36px;background:#e4d4fb;cursor:default}#party h2{margin:2px 0 0;font-size:25px;line-height:1.12;font-weight:800;padding:0 26px}#party p{margin:0;line-height:1.35}
+#party .when,#party .go{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}#party .go .btn{padding:8px 18px}
+#party select{font:inherit;font-weight:700;color:inherit;background:var(--mint);border:0;border-radius:16px;min-height:48px;padding:4px 12px}
+#partyx{position:absolute;right:10px;top:10px;width:46px;min-width:46px;height:46px;min-height:46px;padding:0;font-size:22px}
+.kitbtn{display:block;width:100%;background:#dff0dc;margin:4px 0 8px}
+.gifts article{text-align:center}.gifts canvas{aspect-ratio:1}.gifts .btn[aria-pressed=true]{background:var(--coral)}
+.gifts .unknown{display:grid;place-items:center;align-content:center;min-height:120px;background:#f6effa;border-style:dashed}.gifts .what{font-style:normal;font-weight:800;font-size:38px;color:#c5a9d6}
+@media(max-height:480px){#party article{grid-template-columns:auto 1fr;justify-items:start;text-align:left;width:min(600px,100%);gap:4px 14px}#party canvas{width:120px;height:120px;grid-row:span 4}#party h2{padding:0 44px 0 0}}
 </style>
 </head>
 <body class="titled loading">
@@ -388,4 +400,5 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <div id="shot" role="dialog" aria-modal="true" aria-label="Your picture" hidden><div><img alt=""><input id="cap" maxlength="60" aria-label="Caption" autocomplete="off"><p id="phnote" role="status"></p><div class="phrow2"><button class="btn" id="again">Take Another</button><button class="btn" id="keeppic">Add to Diary</button><button class="btn hot" id="savepic">Save Picture</button></div><button class="btn" id="shotx" aria-label="Back to the cafe">×</button></div></div>
 <div id="flash"></div>
 <div id="diary" role="dialog" aria-modal="true" aria-label="Cafe diary" hidden><div id="book"><div id="pages" tabindex="-1"></div><nav><button class="btn turn" id="dprev" aria-label="Earlier page">‹</button><span id="dwhere"></span><button class="btn turn" id="dnext" aria-label="Later page">›</button></nav><button class="btn" id="dx" aria-label="Close the diary">×</button></div></div>
+<div id="party" role="dialog" aria-modal="true" aria-label="Birthday" hidden><article><canvas width="192" height="192" aria-hidden="true"></canvas><h2></h2><div class="when"><select id="bmonth" aria-label="Month"></select><select id="bday" aria-label="Day"></select></div><p class="about"></p><div class="go"><button class="btn hot" id="pcake">Bake a Cake</button><button class="btn" id="pplain">Party Without Cake</button></div><button class="btn" id="partyx" aria-label="Close">×</button></article></div>
 <div id="meet" role="dialog" aria-modal="true" aria-label="A new cat at the gate" hidden><article><canvas width="192" height="192" aria-hidden="true"></canvas><h2></h2><p class="kind"></p><p class="about"></p><div><button class="btn" id="later">Not Today</button><button class="btn hot" id="welcome">Welcome In</button></div></article></div>
