@@ -4,7 +4,7 @@
 
 ### 🐾 [Play It Here](https://ndray904.github.io/FCCafe/)
 
-A cozy virtual cat cafe that runs in the browser. Soft, toon-shaded cartoon cats live by themselves in a cafe, a play room, a garden and a sunny roof, each with their own personality. There's nothing to win and nothing to lose: it's made for relaxing. It's the sister game to [Friendly Fish Tank](https://github.com/ndray904/FFTank).
+A cozy virtual cat cafe that runs in the browser. Soft, toon-shaded cartoon cats live by themselves in a cafe, a play room, a cat-shaped upstairs bedroom and a garden, each with their own personality. There's nothing to win and nothing to lose: it's made for relaxing. It's the sister game to [Friendly Fish Tank](https://github.com/ndray904/FFTank).
 
 ## Try it
 
@@ -14,7 +14,8 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 
 - **83 cats**, one for every breed and variety on [TICA's list](https://tica.org/ticas-breeds/browse-all-breeds/) apart from its two household entries, all round with big toy eyes: folded and curled ears, bobtails, short legs, curly coats, wrinkly Sphynxes and more
 - **A Breeds book** where you can invite any breed to the garden gate. New cats also turn up by themselves
-- **Cats that go where they please**: they climb shelves and towers, squeeze through the cat flap, stroll the roof, nap, groom, watch the rain and make friends
+- **Cats that go where they please**: they climb shelves and towers, squeeze through the cat flap, climb up to the bedroom and the perch between its ears, nap, groom, watch the rain and make friends
+- **An upstairs shaped like a cat's head**, with ears, whiskers, star wallpaper, little beds, a library and a window seat for watching the moon
 - **Six toys to play with together**: a Yarn Ball, Fish Wand, Bouncy Spring, Rainbow Coil, Wind-Up Mouse and Bubbles. Sometimes a cat brings one back to you
 - **Things to arrange** in the cafe, play room and garden, each in three colors
 - **Baking**: a movable little oven, twelve treats, six icings and six toppings. Stir with a finger, watch them rise, decorate, and serve. Every cat has one favorite treat to discover. Nothing can burn, and it waits if you leave
@@ -47,7 +48,7 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 | Put a photo in a frame | Select the frame in the wall view and tap Add Photo |
 | Throw a toy | Open Toys, then tap a spot, or grab the toy and flick |
 | Play with the Fish Wand | Open Toys, then hold the stick and move it. The fish trails behind |
-| Take a toy outside | While playing, tap Garden or Roof. Toys stay where you take them out |
+| Take a toy outside | While playing, tap Garden or Upstairs. Toys stay where you take them out |
 | Move the view while playing | Drag anywhere except the toy or the stick |
 
 ## How it's built
