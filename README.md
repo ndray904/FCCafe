@@ -16,6 +16,7 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 - **A Breeds book** where you can invite any breed to the garden gate. New cats also turn up by themselves
 - **Cats that go where they please**: they climb shelves and towers, squeeze through the cat flap, climb up to the bedroom and the perch between its ears, nap, groom, watch the rain and make friends
 - **An upstairs shaped like a cat's head**, with ears, whiskers, star wallpaper, little beds, a library and a window seat for watching the moon
+- **A soft brush**: pick a cat, the view comes close, and you brush its fur while it purrs. Every cat has a favorite spot to find
 - **Six toys to play with together**: a Yarn Ball, Fish Wand, Bouncy Spring, Rainbow Coil, Wind-Up Mouse and Bubbles. Sometimes a cat brings one back to you
 - **Things to arrange** in the cafe, play room and garden, each in three colors
 - **Baking**: a movable little oven, twelve treats, six icings and six toppings. Stir with a finger, watch them rise, decorate, and serve. Every cat has one favorite treat to discover. Nothing can burn, and it waits if you leave
