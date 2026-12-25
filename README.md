@@ -2,6 +2,8 @@
 
 # Friendly Cat Cafe
 
+### 🐾 [Play It Here](https://ndray904.github.io/FCCafe/)
+
 A cozy virtual cat cafe that runs in the browser. Soft, toon-shaded cartoon cats live by themselves in a cafe, a play room, a garden and a sunny roof, each with their own personality. There's nothing to win and nothing to lose: it's made for relaxing. It's the sister game to [Friendly Fish Tank](https://github.com/ndray904/FFTank).
 
 ## Try it
