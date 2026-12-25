@@ -14,4 +14,4 @@ function setMotion(){ calm=motion0=='gentle'||motion0=='auto'&&lessMotion.matche
 for(const b of $$('[data-motion]')) b.onclick=()=>{ motion0=b.dataset.motion; try{ localStorage.setItem('catcafe-motion',motion0); }catch(e){} setMotion(); }; lessMotion.addEventListener?.('change',setMotion); setMotion();
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z), C=h=>new THREE.Color(h), {clamp,lerp,damp,smoothstep}=THREE.MathUtils;
 const rnd=(a,b)=>a+Math.random()*(b-a), pick=a=>a[0|Math.random()*a.length], ease=t=>t*t*(3-2*t), wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
-const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(32,1,.5,160);
+const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(32,1,.5,420);

@@ -2,7 +2,7 @@
 // The outline of the roof, from the left cheek, up and over each ear, to the right cheek.
 const TOPLINE=(()=>{ const p=new THREE.Path(), mix=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)], tip=[XL+1.25,UC+EARH], base=[XL+EARW,UC], e0=mix([XL,US],tip,.90), e1=mix(tip,base,.12); p.moveTo(XL,US); p.lineTo(...e0); p.quadraticCurveTo(...tip,...e1); p.lineTo(...mix(tip,base,.92)); p.quadraticCurveTo(...base,base[0]+.3,UC); const L=p.getPoints(10).map(v=>[v.x,v.y]).filter((q,i,a)=>!i||Math.hypot(q[0]-a[i-1][0],q[1]-a[i-1][1])>.01), m=XL+XW; return [...L,...L.slice().reverse().map(([x,y])=>[m-x,y])]; })();
 const roofY=x=>{ for(let i=1;i<TOPLINE.length;i++) if(TOPLINE[i][0]>=x&&TOPLINE[i-1][0]<x) return lerp(TOPLINE[i-1][1],TOPLINE[i][1],(x-TOPLINE[i-1][0])/(TOPLINE[i][0]-TOPLINE[i-1][0])); return US; };
-const flap2=new THREE.Group(), lid=new THREE.Group(), fairy=new THREE.Group(); // the roof lifts off like the lid of a dollhouse while things are being arranged upstairs
+const flap2=new THREE.Group(), lid=new THREE.Group(), fairy=new THREE.Group(), ears=new THREE.Group();  // the roof lifts off like the lid of a dollhouse while things are being arranged upstairs
 (function buildUpstairs(){ const base=[], top=[], F=[]; let L=base; const plum='#955f7c', wood='#f7cf98', dark='#c08a62', plain='#cdd3fb', U=RY, wx=SEATX, wy=U+2.62, wr=1.38;
   const poly=(pts,z0,z1)=>new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(a=>new THREE.Vector2(...a))),{depth:z1-z0,bevelEnabled:false}).translate(0,0,z0), prism=(pts,z0,z1,c)=>L.push([poly(pts,z0,z1),c]), paper=(g,to=roof)=>to.add(part(g,'paper','#fff'));
   const push=(P,d)=>P.map((p,i)=>{ const a=P[Math.max(0,i-1)], b=P[Math.min(P.length-1,i+1)], dx=b[0]-a[0], dy=b[1]-a[1], l=Math.hypot(dx,dy)||1; return [p[0]-dy/l*d,p[1]+dx/l*d]; }), band=(P,a,b,z0,z1,c)=>prism([...push(P,a),...push(P,b).reverse()],z0,z1,c);
@@ -16,10 +16,12 @@ const flap2=new THREE.Group(), lid=new THREE.Group(), fairy=new THREE.Group(); /
   paper(side().translate(XL+.10,0,0)); paper(side(UFZ).translate(XW+.10,0,0));
   // the roof: pink outside, wallpaper up the outer side of each ear, and an opening to the perch
   const n=TOPLINE.length, outerL=TOPLINE.slice(0,3), outerR=TOPLINE.slice(n-3); for(const P of [outerL,outerR]) paper(poly([...push(P,-.09),...push(P,0).reverse()],ZB,.04),lid); L=top;
-  const inner=[TOPLINE.slice(2,n-2)], whole=[[ZB-.3,H0],[H1,.18]], cheeks=P=>[...(P[0][0]<XL+.01?[[XL,U+.02]]:[]),...P,...(P[P.length-1][0]>XW-.01?[[XW,U+.02]]:[])];
-  const skin=(P,a,b)=>{ const Q=cheeks(P), f=d=>{ const o=push(P,d), l=Q.length>P.length&&P[0][0]<XL+.01, r=Q.length>P.length&&P[P.length-1][0]>XW-.01; if(l) o[0]=[XL-d,US]; if(r) o[o.length-1]=[XW+d,US]; return [...(l?[[XL-d,U+.02]]:[]),...o,...(r?[[XW+d,U+.02]]:[])]; }; return [...f(a),...f(b).reverse()]; };
+  const DOWN=CT+.27, inner=[TOPLINE.slice(2,n-2)], whole=[[ZB-.3,H0],[H1,.18]], cheeks=P=>[...(P[0][0]<XL+.01?[[XL,DOWN]]:[]),...P];
+  const skin=(P,a,b)=>{ const Q=cheeks(P), f=d=>{ const o=push(P,d), l=Q.length>P.length&&P[0][0]<XL+.01, r=P[P.length-1][0]>XW-.01; if(l) o[0]=[XL-d,US]; if(r) o[o.length-1]=[XW+d,US]; return [...(l?[[XL-d,DOWN]]:[]),...o]; }; return [...f(a),...f(b).reverse()]; };
   for(const [a,b] of whole){ prism(skin(TOPLINE,.10,.44),a,b,'#f6b3c6'); for(const P of inner) band(P,-.05,.11,Math.max(a,ZB),Math.min(b,.05),plain); }
   for(const P of cut(HATCH[0],HATCH[1])){ prism(skin(P,.10,.44),H0,H1,'#f6b3c6'); const Q=P.filter(p=>p[1]>TOPLINE[2][1]-.01||p[0]>XL+1&&p[0]<XW-1); if(Q.length>1) band(Q,-.05,.11,H0,H1,plain); }
+  L.push(box(XL-.44,XL-.10,GY-.02,DOWN+.02,ZB-.3,ZC-.28,'#f6b3c6',.01));
+  { const q=new THREE.Shape(), z=UFZ, y=U+.02; q.moveTo(ZB-.3,y); q.lineTo(ZB-.3,US+.03); q.lineTo(.18,US+.03); q.lineTo(.18,y); q.lineTo(z+.5,y); q.lineTo(z+.5,U+.86); q.absarc(z,U+.86,.5,0,Math.PI,false); q.lineTo(z-.5,y); q.closePath(); L.push([new THREE.ExtrudeGeometry(q,{depth:.34,bevelEnabled:false,curveSegments:16}).rotateY(-Math.PI/2).translate(XW+.44,0,0),'#f6b3c6'],box(XW+.34,XW+.52,U+.02,US+.02,-.02,.30,'#ffd3e0',.01)); }
   prism(skin(TOPLINE,.34,.52),-.02,.30,'#ffd3e0'); band(TOPLINE,-.17,.02,.02,.26,plum); band(TOPLINE,-.13,0,ZB+.02,ZB+.14,plum);
   { const [a,b,c,d]=HATCH; L.push(box(a-.10,a+.02,UC-.10,RT+.07,c-.1,d+.1,wood,.03),box(b-.02,b+.10,UC-.10,RT+.07,c-.1,d+.1,wood,.03),box(a,b,UC-.10,RT+.07,c-.1,c+.02,wood,.03),box(a,b,UC-.10,RT+.07,d-.02,d+.1,wood,.03)); }
   L=base; L.push(box(XL-.17,XL+.15,U,US+.12,0,.24,plum,.05),box(XW-.15,XW+.17,U,US+.12,0,.24,plum,.05),box(XL+.08,XW-.05,U,U+.9,ZB,ZB+.06,'#fff6ea',.03),box(XL+.08,XW-.05,U+.88,U+1,ZB,ZB+.10,plum,.03));
@@ -40,7 +42,7 @@ const flap2=new THREE.Group(), lid=new THREE.Group(), fairy=new THREE.Group(); /
   // a nose, a smile and whiskers on the outside
   L=base;
   { const n=new THREE.Shape(); n.moveTo(0,-.27); n.quadraticCurveTo(.46,.02,.40,.20); n.quadraticCurveTo(.32,.33,0,.27); n.quadraticCurveTo(-.32,.33,-.40,.20); n.quadraticCurveTo(-.46,.02,0,-.27); const nx=(XL+XW)/2, ny=U-.02, curve=(P,r,c,N=20)=>L.push([new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P),N,r,8),c]); L.push([new THREE.ExtrudeGeometry(n,{depth:.12,bevelEnabled:true,bevelSize:.05,bevelThickness:.06,bevelSegments:3,curveSegments:14}).scale(.85,.85,1).translate(nx,ny+.10,.24),'#ff8fb0']);
-    for(const k of [-1,1]){ curve([V(nx,ny-.10,.31),V(nx+k*.06,ny-.27,.31),V(nx+k*.34,ny-.36,.31),V(nx+k*.62,ny-.20,.31)],.05,'#fff6ea'); for(const [y0,dy,len] of [[1.95,.42,2.2],[1.35,.02,2.4],[.75,-.36,2.1]]){ const X=k<0?XL-.4:XW+.4; curve([V(X,U+y0,.14),V(X+k*len*.5,U+y0+dy*.7,.22),V(X+k*len,U+y0+dy*.75,.26)],.055,'#fff6ea',18); L.push(orb(X+k*len,U+y0+dy*.75,.26,.055,'#fff6ea')); } } }
+    for(const k of [-1,1]){ curve([V(nx,ny-.10,.31),V(nx+k*.06,ny-.27,.31),V(nx+k*.34,ny-.36,.31),V(nx+k*.62,ny-.20,.31)],.05,'#fff6ea'); for(const [y0,dy,len] of [[1.95,.42,2.2],[1.35,.02,2.4],[.82,-.22,2.1]]){ const X=k<0?XL-.4:XW+.4; curve([V(X,U+y0,.14),V(X+k*len*.5,U+y0+dy*.7,.22),V(X+k*len,U+y0+dy*.75,.26)],.055,'#fff6ea',18); L.push(orb(X+k*len,U+y0+dy*.75,.26,.055,'#fff6ea')); } } }
   L=top;
   // the perch between the ears: scallops, two cushions, a flower box, and lights from ear tip to ear tip
   const A=PERCH[0]-.05, B=PERCH[1]+.05; for(let i=0,x=A+.12;x<B;x+=.555,i++) L.push(orb(x,UC+.12,.36,.27,i%2?'#ffd9e3':'#ff9db8',1,.8,.35)); L.push(orb(-8.75,RT+.09,-1.9,1,'#7fc4e8',.85,.13,.62),orb(-4.7,RT+.09,-2.5,1,'#ffd166',.85,.13,.62),box(-5.5,-3.7,RT,RT+.32,-8.9,-8.4,'#c98f55',.05));
@@ -49,8 +51,13 @@ const flap2=new THREE.Group(), lid=new THREE.Group(), fairy=new THREE.Group(); /
   L=base;
   // the way in from the garden steps: a little porch and a second cat flap
   L.push(box(XW,PORCH[1]+.02,U-.14,U,PORCH[2]-.05,PORCH[3]+.05,wood)); for(const z of [PORCH[2]+.25,PORCH[3]-.25]) L.push([new RoundedBoxGeometry(.11,1.15,.11,2,.04).rotateZ(-.75).translate(1.55,U-.5,z),dark]);
-  for(const x of [XW-.13,XW+.13]) L.push([new THREE.TorusGeometry(.53,.075,8,24,Math.PI).rotateY(Math.PI/2).translate(x,U+.86,UFZ),wood],...[-1,1].map(s=>box(x-.05,x+.05,U,U+.88,UFZ+s*.53-.07,UFZ+s*.53+.07,wood,.03)));
-  flap2.position.set(XW,U+1.30,UFZ); { const f=new THREE.Shape(); f.moveTo(-.43,-1.22); f.lineTo(-.43,-.42); f.absarc(0,-.42,.42,Math.PI,0,true); f.lineTo(.43,-1.22); f.closePath(); flap2.add(kit([[new THREE.ExtrudeGeometry(f,{depth:.05,bevelEnabled:false,curveSegments:12}).rotateY(-Math.PI/2),'#b79bf0']])); } home.add(flap2);
+  for(const x of [XW-.13,XW+.47]) L.push([new THREE.TorusGeometry(.53,.075,8,24,Math.PI).rotateY(Math.PI/2).translate(x,U+.86,UFZ),wood],...[-1,1].map(s=>box(x-.05,x+.05,U,U+.88,UFZ+s*.53-.07,UFZ+s*.53+.07,wood,.03)));
+  flap2.position.set(XW+.27,U+1.30,UFZ); { const f=new THREE.Shape(); f.moveTo(-.43,-1.22); f.lineTo(-.43,-.42); f.absarc(0,-.42,.42,Math.PI,0,true); f.lineTo(.43,-1.22); f.closePath(); flap2.add(kit([[new THREE.ExtrudeGeometry(f,{depth:.05,bevelEnabled:false,curveSegments:12}).rotateY(-Math.PI/2),'#b79bf0']])); } home.add(flap2);
+  // closed ears: a soft pink front with a deeper pink inside, arched along the bottom
+  { const E=[], n2=TOPLINE.length>>1, half=TOPLINE.slice(0,n2), u=(UC-.12-US)/(half[1][1]-US), x0=lerp(XL,half[1][0],u), x1=XL+EARW+.25, arch=N=>Array.from({length:N+1},(_,i)=>{ const t=i/N; return [lerp(x1,x0,t),UC-.12+.42*Math.sin(Math.PI*t)]; }), pts=[[x0,UC-.12],...half.slice(1).filter(p=>p[0]<x1),...arch(14).slice(0,-1)], m=XL+XW, flip=P=>P.map(([x,y])=>[m-x,y]).reverse();
+    const soft=P=>new THREE.CatmullRomCurve3(P.map(p=>V(p[0],p[1],0)),true,'catmullrom',.35).getPoints(60).slice(0,-1).map(p=>[p.x,p.y]), tri=soft([[XL+1.22,UC+2.38],[XL+1.52,UC+2.28],[XL+3.12,UC+.70],[XL+2.95,UC+.52],[XL+2.0,UC+.62],[XL+1.02,UC+.52],[XL+.88,UC+.72]].map(([x,y])=>[XL+1.72+(x-XL-1.72)*.84,UC+1.12+(y-UC-1.12)*.84]));
+    for(const f of [P=>P,flip]){ E.push([poly(f(pts),-.06,.10),'#ffd3e0'],[poly(f(tri),.08,.17),'#ff9dbb']); const a=f(arch(18)).map(p=>V(p[0],p[1],.10)); E.push([new THREE.TubeGeometry(new THREE.CatmullRomCurve3(a),30,.085,8),plum]); }
+    ears.add(kit(E)); lid.add(ears); }
   lid.add(kit(top)); roof.add(kit(F,{line:false}),kit(base),lid); })();
 // The same outline for the shaders that settle snow, rain and petals on the roof.
 const ROOFGL=(x,add)=>`(min(${x}-(${XL.toFixed(2)}),${XW.toFixed(2)}-${x})<1.25?mix(${US.toFixed(2)},${(UC+EARH).toFixed(2)},max(0.,min(${x}-(${XL.toFixed(2)}),${XW.toFixed(2)}-${x}))/1.25):max(${UC.toFixed(2)},${(UC+EARH).toFixed(2)}-(min(${x}-(${XL.toFixed(2)}),${XW.toFixed(2)}-${x})-1.25)*${(EARH/(EARW-1.25)).toFixed(3)}))+${add.toFixed(2)}`;
