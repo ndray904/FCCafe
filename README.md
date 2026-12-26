@@ -79,6 +79,7 @@ python3 src/build.py
 | `src/walls.js` | Pictures, shelves, plants, lanterns and flowers on the walls |
 | `src/style.py` | The art style: warm outlines, soft shading, highlights and wallpaper |
 | `src/seasons.js` | Seasonal decorations and hats |
+| `src/trims.js` | The little details on furniture and decorations |
 | `src/drift.js` | Falling petals, leaves and snow, and garlands |
 | `src/toys.js` | The toys, and how cats play with them |
 | `extras/meet-the-cats.html` | The original character sheet. The build also takes the basic cat shapes and shading from here |

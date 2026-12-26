@@ -1,0 +1,20 @@
+// Repeats each activity many times and reports whatever keeps growing: shapes and pictures on the graphics card, scene pieces, page elements and memory.
+module.exports=async({open,step})=>{ const p=await open(390,780,1), cdp=await p.context().newCDPSession(p); await step(p,1); await cdp.send('HeapProfiler.enable'); await cdp.send('Performance.enable');
+  await p.evaluate(()=>{ const G=__game, R=G.renderer.render; G.still=true; G.save.free=true; window.S0=null; G.renderer.render=function(s,c){ if(s.children.length>30) window.S0=s; return R.call(this,s,c); }; let id=0;
+    window.F=n=>{ const r=G.renderer.render; for(let i=0;i<n;i++){ G.renderer.render=i%12?()=>{}:r; G.frame(1/30); } G.renderer.render=r; G.frame(.001); }; const $=q=>document.querySelector(q), kinds=Object.keys(G.THINGS).filter(k=>G.GOODS[k][0]!='temp'&&!G.THINGS[k].tree), wk=Object.keys(G.HANG);
+    window.DO={ idle:()=>F(120),
+      furniture:i=>{ const k=kinds[i%kinds.length], it=G.setOut(k,0); F(12); if(it){ G.edit(true,it); G.hit; F(4); $('#store').click(); G.edit(false); } G.save.stash.length=0; F(4); },
+      wall:i=>{ const o=G.hangNew(wk[i%wk.length],0); F(12); if(o) G.takeDown(o); G.save.wstash.length=0; F(4); }, wallView:()=>{ G.decorate('roomL'); F(10); G.decorate(''); F(4); },
+      toys:i=>{ G.toyMode(true); const T=Object.keys(G.TOYS); G.choosePlay(T[i%T.length]); G.toyDown(200,470,true); F(40); G.toyUp(200,470); F(40); G.toyMode(false); F(6); },
+      brush:i=>{ G.brushCat(G.cats[i%6]); F(50); if(G.brush.k) G.brushNext(); F(20); G.toyMode(false); F(6); },
+      baking:()=>{ G.ovenMode(true); F(10); for(let i=0;i<6;i++){ const b=$('#bakego'); if(b&&b.offsetParent&&!b.disabled) b.click(); F(60); } G.ovenMode(false); F(10); },
+      shop:()=>{ G.showPanel('shop'); F(2); for(const b of [...document.querySelectorAll('#panel [role=tab],#panel .tab,#panel nav button')].slice(0,8)) { b.click(); F(1); } G.showPanel('mine'); F(2); G.showPanel(null); F(2); },
+      party:()=>{ G.throwParty(G.cats[0].id,{i:'rose',p:'star'}); F(300); G.endParty(); F(300); }, kittens:i=>{ G.kittens(i%3,70); F(60); if(G.kd.on) G.kd.left=.1; F(200); },
+      diary:()=>{ G.openDiary(true); F(2); G.openDiary(false); F(2); }, photos:()=>{ G.photoMode(true); F(6); G.photoMode(false); F(4); }, weather:i=>{ G.save.sky=['rain','clear'][i%2]; F(120); G.save.sky='clear'; }, light:i=>{ G.save.light=['night','sunset','day'][i%3]; F(60); },
+      hats:i=>{ const w=Object.keys(G.HATS), k=G.cats[i%6]; G.save.wear[k.id]=w[i%w.length]; F(3); delete G.save.wear[k.id]; F(3); }, reload:()=>{ G.populate(G.tidy(JSON.parse(JSON.stringify({...G.save,things:G.items.filter(i=>!i.r.temp).map(i=>i.r)})))); F(8); },
+      upstairs:i=>{ G.goView(['up','in','all','garden','cafe'][i%5]); F(20); } };
+    window.LOOK=()=>{ let n=0; S0?.traverse(()=>n++); const m=G.renderer.info.memory; return {shapes:m.geometries,pictures:m.textures,programs:G.renderer.info.programs.length,pieces:n,elements:document.querySelectorAll('*').length}; }; });
+  const heap=async()=>{ await p.waitForTimeout(150); await cdp.send('HeapProfiler.collectGarbage'); await cdp.send('HeapProfiler.collectGarbage'); const m=(await cdp.send('Performance.getMetrics')).metrics, g=k=>m.find(q=>q.name==k)?.value; return {MB:+(g('JSHeapUsedSize')/1e6).toFixed(1),listeners:g('JSEventListeners'),nodes:g('Nodes')}; };
+  const names=process.env.ONLY?.split(',')||await p.evaluate(()=>Object.keys(DO)); let bad=0;
+  for(const n of names){ const run=(a,b)=>p.evaluate(([n,a,b])=>{ let e=''; for(let i=a;i<b;i++) try{ DO[n](i); }catch(x){ e=x.message; } return e; },[n,a,b]), full={furniture:55,wall:30,hats:14}[n]||6; let err=await run(0,full); const A={...await p.evaluate(()=>LOOK()),...await heap()}; err=await run(full,full*3)||err; const B={...await p.evaluate(()=>LOOK()),...await heap()}; const up=Object.keys(A).filter(k=>B[k]>A[k]+(k=='MB'?.6:k=='nodes'?60:0)).map(k=>`${k} ${A[k]} -> ${B[k]}`); if(up.length) bad++; console.log(n.padEnd(10),`after ${full} and ${full*3}:`,up.join(', ')||'steady',err?'ERROR '+err:''); }
+  console.log('things that keep growing:',bad); };
