@@ -18,6 +18,7 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 - **An upstairs shaped like a cat's head**, with ears, whiskers, star wallpaper, little beds, a library and a window seat for watching the moon
 - **A soft brush**: pick a cat, the view comes close, and you brush its fur while it purrs. Every cat has a favorite spot to find
 - **Petting and slow blinks**: stroke any cat and it leans in and purrs. Every cat has a favorite place to be petted, and holding still gets you a slow blink, which is how cats say "I love you"
+- **Quirks and dreams**: every cat has two funny habits to notice, such as singing, sneezing twice or sleeping with one eye open. Sleeping cats dream about their own day: the toy they chased, a friend they saw, a treat you baked
 - **Six toys to play with together**: a Yarn Ball, Fish Wand, Bouncy Spring, Rainbow Coil, Wind-Up Mouse and Bubbles. Sometimes a cat brings one back to you
 - **Things to arrange** in the cafe, play room and garden, each in three colors
 - **Baking**: a movable little oven, twelve treats, six icings and six toppings. Stir with a finger, watch them rise, decorate, and serve. Every cat has one favorite treat to discover. Nothing can burn, and it waits if you leave
@@ -44,6 +45,7 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 | Say hello | Tap a cat |
 | Pet a cat | Stroke it with your finger |
 | Get a slow blink | Hold your finger still on a cat |
+| Hear about a dream | Tap a sleeping cat's dream cloud |
 | Call the cats | Tap the floor |
 | Collect a cookie | Tap it |
 | Move a thing | Press and hold it until it shakes, then drag. Go toward the edge of the screen and the view comes along |
@@ -83,6 +85,7 @@ python3 src/build.py
 | `src/style.py` | The art style: warm outlines, soft shading, highlights and wallpaper |
 | `src/seasons.js` | Seasonal decorations and hats |
 | `src/petting.js` | Petting, purring and slow blinks |
+| `src/quirks.js` | Quirks, and the small memories that dreams are made of |
 | `src/trims.js` | The little details on furniture and decorations |
 | `src/drift.js` | Falling petals, leaves and snow, and garlands |
 | `src/toys.js` | The toys, and how cats play with them |
