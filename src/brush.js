@@ -33,7 +33,7 @@ function brushing(dt,t){ const b=brush, k=b.k; for(const q of TUFT) if(q.t<1.6){
   b.on=on; b.warm=Math.max(0,b.warm-dt*(on?.10:.45)); if((b.purr-=dt)<0&&b.warm>.3){ b.purr=2.1; chirp('purr',k.pos,voiceOf(k)); }
   t1.setFromMatrixColumn(camera.matrixWorld,0).multiplyScalar(.62).addScaledVector(t2.setFromMatrixColumn(camera.matrixWorld,1),-.78); t1.addScaledVector(b.n,-t1.dot(b.n)); if(t1.lengthSq()>.01) b.h.lerp(t1.normalize(),1-Math.exp(-12*dt)); b.h.addScaledVector(b.n,-b.h.dot(b.n)).normalize(); t3.crossVectors(b.h,b.n).normalize(); brushM.makeBasis(b.h,b.n,t3); b.g.quaternion.setFromRotationMatrix(brushM); b.g.position.copy(b.p).addScaledVector(b.n,.10+(on?0:.05)); }
 // The cat holds still, leans in, lifts its chin, and slowly closes its eyes.
-function brushed(k,t){ const b=brush; if(b.k!=k||k.do?.kind!='brush') return null; const w=smoothstep(b.warm,.04,.55), side=clamp(((b.p.x-k.pos.x)*Math.sin(k.yaw)+(b.p.z-k.pos.z)*Math.cos(k.yaw))*1.8,-1,1), s=b.spot; return {shut:w*(.62+.38*smoothstep(b.joy,.15,.6)),roll:-side*.15*w+.025*Math.sin(t*1.5)*w,nod:(s=='chin'||s=='chest'?.24:s=='head'?-.07:.03)*w,head:(s=='head'?.035:0)*w,sway:side*.05*w,wag:.5+.4*w,gape:b.joy>.7?.10*w:0}; }
+function brushed(k,t){ const b=brush; if(b.k!=k||k.do?.kind!='brush') return null; return enjoys(k,b.p,smoothstep(b.warm,.04,.55),b.spot,b.joy,t); }
 // Nobody wanders in between you and the cat being brushed.
 const blocksBrush=k=>brush.k&&k!=brush.k&&k.pos.z>brush.at.z+.55&&Math.abs(k.pos.y-surfY(brush.at.A))<2&&Math.abs(k.pos.x-brush.at.x)<1.5;
 const brushM=new THREE.Matrix4();
