@@ -89,6 +89,10 @@ python3 src/build.py
 | `src/outfits.js` | Outfits: the clothes, how they hang and swing, the Shop shelf and the wardrobe |
 | `src/design.js` | Bring In Your Own Cat: the designer, and matching colors from a photo |
 | `src/gifts.js` | The 24 keepsakes, and their album pictures |
+| `src/art.js` | Drawing tools shared by keepsakes, furniture, treats, toys and wall pieces |
+| `src/detail.js` | Details for wall pieces, and all the oven treats |
+| `src/furnish.js` | Details for furniture, garden and seasonal pieces, and the birthday cake |
+| `src/playthings.js` | Toys, hats, garlands, the party table and the kitten basket |
 | `src/petting.js` | Petting, purring and slow blinks |
 | `src/quirks.js` | Quirks, and the small memories that dreams are made of |
 | `src/trims.js` | The little details on furniture and decorations |

@@ -7,7 +7,7 @@ const niceDay=t=>new Date(t).toLocaleDateString(undefined,{month:'long',day:'num
 
 /* ---------- keepsakes: now and then a cat carries you something it found ---------- */
 const SHELFN=5;
-Object.assign(HANG,{keepsakes:{name:'Keepsake Shelf',price:20,text:'A place for the little gifts your cats bring you.',stick:.36,pals:HANG.mugs.pals,make:()=>{ const L=HANG.mugs.make().slice(0,3), S=save?.shelf||[]; if(!S.length) L.push(CRAFT.star(0,.12,.19,.10,'#ffe9b8')); S.slice(0,SHELFN).forEach((id,i)=>{ for(const [g,c] of GIFTS[id][1]()) L.push([g.translate(-.72+i*.36,.01,.19),c]); }); return L; }}});
+Object.assign(HANG,{keepsakes:{name:'Keepsake Shelf',price:20,text:'A place for the little gifts your cats bring you.',stick:.36,pals:HANG.mugs.pals,make:()=>{ const L=HANG.mugs.make().slice(0,3), S=(L.push(...CRAFT.lace(L)),0)||save?.shelf||[]; if(!S.length) L.push(...GIFTS.star[1]().map(([g,c])=>[g.scale(.8,.8,.8).translate(0,.01,.19),c])); S.slice(0,SHELFN).forEach((id,i)=>{ for(const [g,c] of GIFTS[id][1]()) L.push([g.translate(-.72+i*.36,.01,.19),c]); }); return L; }}});
 function reshelve(){ for(const k in photos) if(k.includes('keepsakes')) delete photos[k]; for(const p of pieces) if(p.r.kind=='keepsakes') redo(p); }
 const present={on:null,wait:rnd(80,130)};
 function newGift(k,id,p){ const g=new THREE.Group(); g.add(kit(GIFTS[id][1]())); g.scale.setScalar(1.15); scene.add(g); return present.on={k,id,g,p,t:0,down:!!p,by:k.id,name:nameOf(k)}; }
