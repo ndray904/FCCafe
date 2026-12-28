@@ -508,9 +508,9 @@ tuxedo:`
   #elif PART==0
     return mix(uCol,uCol2,max(smoothstep(.0,.05,q.x*1.05-.62-.75*q.y-.25*abs(q.z)),1.-smoothstep(-.80,-.74,q.y)));
   #elif PART==2
-    return mix(uCol,uCol2,smoothstep(.60,.63,u+.03*sin(vUv.y*19.)));
+    return mix(uCol,uCol2,smoothstep(.60,.63,u+.03*sin(3.*atan(q.y,q.z))));
   #else
-    return mix(uCol,uCol2,smoothstep(.84,.87,u+.03*sin(vUv.y*19.)));
+    return mix(uCol,uCol2,smoothstep(.84,.87,u+.03*sin(3.*atan(q.y,q.z))));
   #endif`,
 calico:`
   #if PART==1
@@ -520,7 +520,7 @@ calico:`
     float n=sin(q.x*3.4+1.1+q.z*.7)+.6*sin(q.z*3.1+q.x*2.+.6), m=sin(q.x*3.1-1.5-q.z*1.2)+.5*sin(q.z*2.7-1.3), up=smoothstep(-.30,-.24,q.y+.08*sin(q.x*8.));
     vec3 c=mix(uCol,uCol2,smoothstep(.42,.47,n)*up); return mix(c,uCol3,smoothstep(.62,.67,m)*up);
   #elif PART==2
-    return mix(uID>1.5?uCol2:uID>.5?uCol3:uCol,uCol,smoothstep(.40,.43,u+.03*sin(vUv.y*19.)));
+    return mix(uID>1.5?uCol2:uID>.5?uCol3:uCol,uCol,smoothstep(.40,.43,u+.03*sin(3.*atan(q.y,q.z))));
   #else
     return u<.33?uCol3:u<.68?uCol2:uCol3;
   #endif`,
@@ -597,9 +597,30 @@ marble:`
     float ch=smoothstep(.62,.74,q.x-.35*q.y); k=mix(k,smoothstep(.35,.60,sin(q.y*17.+3.*abs(q.z)+1.)),ch*step(q.y,.55)); float b=smoothstep(2.35,2.60,v); c=mix(c,uCol2,b); k*=1.-b*smoothstep(-.35,-.15,sin(q.x*17.+1.));
     return mix(c,d,k);
   #elif PART==2
-    float e=sin(vUv.y*6.283+uID*2.), k=smoothstep(.0,.18,sin(u*21.+1.3*e+uID)-mix(-1.25,.86,smoothstep(.05,.86,u))-.25+.4*uAmt); return mix(mix(uCol,uCol2,smoothstep(.72,.95,u)*.55),uCol3,k);
+    float e=sin(atan(q.y,q.z)+uID*2.), k=smoothstep(.0,.18,sin(u*21.+1.3*e+uID)-mix(-1.25,.86,smoothstep(.05,.86,u))-.25+.4*uAmt); return mix(mix(uCol,uCol2,smoothstep(.72,.95,u)*.55),uCol3,k);
   #else
-    float k=1.-smoothstep(.62,.76,sin(u*23.+.5+.7*sin(vUv.y*6.283)))*(1.-step(.70,u)); return mix(uCol,uCol3,k);
+    float k=1.-smoothstep(.62,.76,sin(u*23.+.5+.7*sin(atan(q.y,q.z))))*(1.-step(.70,u)); return mix(uCol,uCol3,k);
+  #endif`,
+mackerel:`
+  float tk=smoothstep(.62,.80,sin(q.x*37.+sin(q.y*19.+q.z*11.)*2.)*sin(q.y*29.-q.z*23.+q.x*9.));
+  #if PART==1
+    float a=abs(q.z), fr=smoothstep(.02,.22,q.x); vec3 c=mix(uCol,mix(uCol,uCol3,.30),smoothstep(.25,.62,q.y)*.8+.25*(1.-fr)); c=mix(c,uCol3,tk*.22*smoothstep(.0,.3,q.y+.5*(1.-fr)));
+    c=mix(c,uCol2,1.-smoothstep(-.36,-.22,q.y+.55*a*a-.02*sin(q.z*12.))); float ring=length(vec2(a-.43,(q.y-.085)*.88)); c=mix(c,uCol2,.80*(1.-smoothstep(.325,.375,ring))*(1.-.75*smoothstep(.22,.34,q.y))*smoothstep(.12,.22,a)*fr);
+    float hi=q.y-.24*a, m=.012*sin(q.y*27.), k=0.; vec3 L=abs(vec3(a-.055-m-.05*(q.y-.4),a-.165-m-.16*(q.y-.4),a-.285-m-.30*(q.y-.4))); float top=smoothstep(.34,.40,hi);
+    k=(1.-smoothstep(.024,.040,min(L.x,min(L.y,L.z))))*mix(1.,top,fr)*smoothstep(-.50,-.30,q.y); k=max(k,(1.-smoothstep(.020,.038,abs(a-.44-.10*sin(q.y*5.))))*(1.-fr)*smoothstep(-.45,-.25,q.y));
+    k=max(k,(1.-smoothstep(.022,.038,abs(q.y-.355-.55*abs(a-.165))))*step(a,.29)*step(.045,a)*fr);
+    float y1=q.y+.02-.26*(q.x-.2)+.025*sin(q.x*11.), w1=.030-.012*q.x; k=max(k,(1.-smoothstep(w1,w1+.018,min(abs(y1),min(abs(y1+.145),abs(y1+.275)+.008))))*smoothstep(.62,.69,a+.05*q.x)*smoothstep(-.50,-.36,q.x));
+    k=max(k,.35*(1.-smoothstep(.055,.085,abs(a-.10)))*smoothstep(-.14,-.04,q.y)*(1.-smoothstep(.22,.36,q.y))*fr); return mix(c,uCol3,k*.94);
+  #elif PART==0
+    float sg=q.z<0.?1.:0., v=abs(atan(q.z,q.y)), x=q.x*23.+1.1*sin(v*1.9+sg*.9)+.55*sin(q.x*6.+v*3.1+sg*2.), id=floor(x/6.2832+.25); vec3 c=mix(uCol,mix(uCol,uCol3,.30),1.-smoothstep(.25,1.25,v)); c=mix(c,uCol3,tk*.26);
+    float b=smoothstep(2.30,2.62,v+.06*sin(q.x*13.)); c=mix(c,uCol2,b);
+    float gap=sin(v*5.1+id*2.4+sg*1.7), k=smoothstep(.42+.34*smoothstep(.1,.9,gap),.78+.22*smoothstep(.1,.9,gap),sin(x)); k*=1.-smoothstep(.86,.98,gap)*smoothstep(.5,.8,v); k*=1.-.75*b;
+    k=max(k,1.-smoothstep(.13+.025*sin(q.x*21.),.22+.025*sin(q.x*21.),v)); k=max(k,.8*(1.-smoothstep(.035,.075,abs(v-.40-.04*sin(q.x*9.))))*smoothstep(-.1,.3,sin(q.x*15.+sg)));
+    float ch=smoothstep(.70,.80,q.x-.30*q.y)*step(q.y,.6); k=mix(k,smoothstep(.55,.80,sin(q.y*13.+2.*abs(q.z)+.6)),ch); k*=smoothstep(-1.,-.90,q.x); c=mix(uCol,c,smoothstep(-1.,-.90,q.x)); return mix(c,uCol3,k*.93);
+  #elif PART==2
+    float e=sin(atan(q.y,q.z)+uID*2.), k=smoothstep(.30,.62,sin(u*26.+.9*e+uID)-.55*smoothstep(.55,.90,u)); return mix(mix(mix(uCol,uCol3,.16*(1.-u)),uCol2,smoothstep(.68,.95,u)*.45),uCol3,max(k*.92,tk*.2));
+  #else
+    float k=smoothstep(.10,.42,sin(u*30.+.4)); k=max(k,smoothstep(.83,.86,u)); return mix(mix(uCol,uCol3,tk*.2),uCol3,k*.94);
   #endif`,
 van:`
   #if PART==1
@@ -618,7 +639,7 @@ mitted:`
   #elif PART==0
     return mix(mix(uCol,uCol3,smoothstep(.30,.34,q.y+.1*sin(q.x*4.+1.))*.8),vec3(1.),smoothstep(.0,.05,q.x*1.05-.72-.75*q.y-.25*abs(q.z)));
   #elif PART==2
-    return mix(mix(uCol,uCol2,smoothstep(.30,.34,u)),vec3(1.),smoothstep(.66,.69,u+.03*sin(vUv.y*19.)));
+    return mix(mix(uCol,uCol2,smoothstep(.30,.34,u)),vec3(1.),smoothstep(.66,.69,u+.03*sin(3.*atan(q.y,q.z))));
   #else
     return uCol2;
   #endif`,
@@ -656,19 +677,35 @@ ${GRADE}
 vec3 pat${own?0:''}(vec3 q,float u){ ${coats[kind]}
 }
 ${own?`vec3 pat(vec3 q,float u){ vec3 c=pat0(q,u); float a=abs(q.z);
+  if(uMk2.z>.5){ vec3 g=q; float o=0.;
+    #if PART>1
+      g=vec3(u*3.+uID*2.1,normalize(q.yz+vec2(1e-5,0.))*.7);
+    #endif
+    o=sin(g.x*4.3+1.2*sin(g.z*3.1+.7)+1.)+.75*sin(g.y*3.9+g.z*2.7+.9*sin(g.x*3.)+.5)+.3*sin(g.x*11.+g.z*9.); c=mix(c,min(vec3(1.),c*vec3(1.30,.95,.52)+vec3(.10,.03,0.)),smoothstep(.40,1.05,o)*.85); }
   #if PART==0
     float k=uMk.y*smoothstep(.0,.05,q.x*1.05-mix(.98,.60,uMk.y)-.75*q.y-.25*a); k=max(k,step(.5,uMk2.x)*(1.-smoothstep(-.62,-.55,q.y+.05*sin(q.x*11.)))); return mix(c,uCol4,min(1.,k*1.6));
   #elif PART==1
     float k=step(.5,uMk2.y)*(1.-smoothstep(0.,.03,q.y+.17+.60*a*a-.02*sin(a*14.))); k=max(k,step(.05,uMk.z)*(1.-smoothstep(0.,.03,a-.05-.13*uMk.z+.20*q.y*uMk.z))*step(q.y,.62)*step(0.,q.x)*step(-.30,q.y)); return mix(c,uCol4,k);
   #elif PART==2
-    return mix(c,uCol4,step(.02,uMk.x)*smoothstep(1.-uMk.x,1.03-uMk.x,u+.03*sin(vUv.y*19.)));
+    return mix(c,uCol4,step(.02,uMk.x)*smoothstep(1.-uMk.x,1.03-uMk.x,u+.03*sin(3.*atan(q.y,q.z))));
   #elif PART==3
-    return mix(c,uCol4,step(.02,uMk.w)*smoothstep(1.-uMk.w,1.03-uMk.w,u+.03*sin(vUv.y*19.)));
+    return mix(c,uCol4,step(.02,uMk.w)*smoothstep(1.-uMk.w,1.03-uMk.w,u+.03*sin(3.*atan(q.y,q.z))));
   #else
     return c;
   #endif
 }`:''}
 #ifdef TEX
+#if PART==1
+  #define CURLS 2.7
+#elif PART==0
+  #define CURLS 2.5
+#elif PART==3
+  #define CURLS 2.1
+#elif PART==2
+  #define CURLS 1.9
+#else
+  #define CURLS 2.6
+#endif
 vec3 fur(vec3 c,vec3 q,float u){
   #if PART==1
     float face=1.-smoothstep(.56,.66,q.x-.75*max(0.,q.y-.15));
@@ -676,15 +713,16 @@ vec3 fur(vec3 c,vec3 q,float u){
     float face=1.;
   #endif
   #if PART>1
-    q=vec3(u*2.6,sin(vUv.y*6.283),cos(vUv.y*6.283));
+    q=vec3(u*2.6,normalize(q.yz+vec2(1e-5,0.)));
   #endif
   #if TEX==1
-    #if PART<2
-      vec2 e=vec2(q.x*4.4,atan(q.z,q.y)*(PART==1?1.75:1.6));
-    #else
-      vec2 e=vec2(u*(PART==3?11.:8.),vUv.y*4.);
+    #if PART>1
+      q.yz=vP.yz/uDim.yz*.68;
     #endif
-    float row=floor(e.x); e.y+=.5*mod(row,2.)+.12*sin(row*7.); vec2 f=vec2(fract(e.x),fract(e.y)-.5); float d=length(f*vec2(.95,1.05)), w=max(0.,1.-smoothstep(.07,.11,abs(d-.52)))*step(.12,f.x), hi=(1.-smoothstep(.05,.08,abs(d-.36)))*step(.1,f.x)*step(f.y,.12); return mix(c*(1.-vec3(.17,.20,.13)*w*face),vec3(1.),hi*.20*face);
+    float S=CURLS; vec3 w=q*S, ce=floor(w), C1=vec3(0.); float d1=9., d2=9., h1=0.; for(int i=-1;i<2;i++) for(int j=-1;j<2;j++) for(int k=-1;k<2;k++){ vec3 g=ce+vec3(float(i),float(j),float(k)), h=fract(vec3(dot(g,vec3(.7549,.5698,.4301)),dot(g,vec3(.3247,.8193,.6717)),dot(g,vec3(.5497,.2451,.9126)))), o=g+.5+(h-.5)*.7; float d=dot(w-o,w-o); if(d<d1){ d2=d1; d1=d; C1=o; h1=h.x; } else if(d<d2) d2=d; }
+    d1=sqrt(d1); d2=sqrt(d2); vec3 nn=normalize(PART==1||PART<0?C1:vec3(0.,C1.y,C1.z)+.001), t1=normalize(cross(nn,PART==1||PART<0?vec3(.21,.31,.93):vec3(1.,0.,0.))), t2=cross(nn,t1), l=w-C1; vec2 f=vec2(dot(l,t1),dot(l,t2)); float r0=length(f), sp=abs(fract(r0*2.7-(h1>.5?1.:-1.)*atan(f.y,f.x)*.15915+h1)-.5)*2.;
+    float ln=(1.-smoothstep(.20,.40,sp))*smoothstep(.05,.13,r0)*(1.-smoothstep(.42,.58,r0)), cr=1.-smoothstep(.02,.20,d2-d1), hi=(1.-smoothstep(.16,.34,abs(sp-.78)))*smoothstep(.08,.16,r0)*(1.-smoothstep(.30,.50,r0))*smoothstep(-.1,.25,f.y+f.x*.3);
+    return mix(c*(1.-vec3(.24,.30,.20)*max(ln,cr*.42)*face),vec3(1.),hi*.20*face);
   #elif TEX==2
     float w=sin(q.x*27.+q.y*15.)*sin(q.y*21.-q.z*19.); return c*(1.-vec3(.16,.18,.12)*smoothstep(.45,.6,w)*face);
   #elif TEX==3
@@ -789,20 +827,24 @@ const bend=(f,k,y0)=>()=>{ const g=f(), p=g.attributes.position; for(let i=0;i<p
 const EARS={mid:{top:.56,out:earOf(.30,.56),in:innOf(.17,.40)},small:{top:.42,out:earOf(.27,.40,1),in:innOf(.15,.28)},big:{top:.68,out:earOf(.33,.68),in:innOf(.19,.50)},huge:{top:.84,y:.52,z:.56,out:earOf(.38,.84),in:innOf(.23,.62)},
  curl:{top:.5,out:bend(earOf(.32,.66,1),1.25,.10),in:bend(innOf(.19,.50),1.25,.10)},fold:{top:.2,x:-.06,y:.80,z:.47,out:()=>earOf(.31,.50,1)().rotateZ(-1.86)}};
 const headGeo=()=>cache.head??=(()=>{ const g=new THREE.SphereGeometry(1,34,24), p=g.attributes.position; for(let i=0;i<p.count;i++){ const x=p.getX(i),y=p.getY(i),z=p.getZ(i); p.setXYZ(i,x*.88,y*.82,z*(1+.09*THREE.MathUtils.smoothstep(-y,-.3,.6))); } g.computeVertexNormals(); return g; })();
+const fr1=x=>x-Math.floor(x); function curlAt(x,y,z,S){ x*=S; y*=S; z*=S; const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z); let a=9,b=9; for(let i=-1;i<2;i++) for(let j=-1;j<2;j++) for(let k=-1;k<2;k++){ const g=X+i,h=Y+j,l=Z+k, d=(x-g-.5-(fr1(g*.7549+h*.5698+l*.4301)-.5)*.7)**2+(y-h-.5-(fr1(g*.3247+h*.8193+l*.6717)-.5)*.7)**2+(z-l-.5-(fr1(g*.5497+h*.2451+l*.9126)-.5)*.7)**2; if(d<a){ b=a; a=d; } else if(d<b) b=d; } a=Math.sqrt(a); b=Math.sqrt(b); return Math.sqrt(Math.min(1,(b-a)*2.1))*(1-.35*a); }
+function curly(g,S,amp,dim,tube){ const p=g.attributes.position, t=g.attributes.uv; for(let i=0;i<p.count;i++){ const x=p.getX(i),y=p.getY(i),z=p.getZ(i); let e,f=1; if(tube){ const u=t.getX(i); e=curlAt(u*2.6,y/dim.y*.68,z/dim.z*.68,S); f=Math.sin(Math.PI*u)**.4; if(tube==2) f*=1-THREE.MathUtils.smoothstep(u,.80,.95); } else e=curlAt(x/dim.x,y/dim.y,z/dim.z,S); if(tube===undefined&&dim.face){ const X=x, q=1-THREE.MathUtils.smoothstep(X-.75*Math.max(0,y-.15),.50,.66); f=q; } const k=1+amp*(e-.35)*f; p.setXYZ(i,dim.face||dim.all?x*k:x,y*k,z*k); } g.computeVertexNormals(); const n=g.attributes.normal, M=dim.seam; if(M) for(let i=0;i<p.count;i+=M){ const j=i+M-1; const v=V(n.getX(i)+n.getX(j),n.getY(i)+n.getY(j),n.getZ(i)+n.getZ(j)).normalize(); n.setXYZ(i,v.x,v.y,v.z); n.setXYZ(j,v.x,v.y,v.z); } return g; }
+const curled=(tex,S,amp,dim,tube,g)=>tex==1?curly(g,S,amp,dim,tube):g;
+const headCurl=()=>cache.headc??=(()=>{ const W=84, g=new THREE.SphereGeometry(1,W,60), p=g.attributes.position; for(let i=0;i<p.count;i++){ const x=p.getX(i),y=p.getY(i),z=p.getZ(i); p.setXYZ(i,x*.88,y*.82,z*(1+.09*THREE.MathUtils.smoothstep(-y,-.3,.6))); } return curly(g,2.7,.105,{x:1,y:1,z:1,face:1,seam:W+1}); })();
 const curve=()=>({uB:{value:[V(),V(),V(),V()]},uRef:{value:V(0,0,1)}});
 function makeCat(d,shapeId,eyes){
   const S0=SHAPES[d.build||shapeId], T0=d.tail||'long', p=T0=='long'?S0:{...S0,tail:T0=='none'?.16:.30}, tex=d.tex||0, size=d.size||1; shapeId=(d.build||shapeId)+T0; const c={d,p,size,key:shapeId+size,g:new THREE.Group(),tilt:new THREE.Group(),eyes:[],ears:[],legs:[],blink:rnd(1,4),seed:Math.random()*9,now:null,to:null,ph:0,gait:0,lid:0,gape:0,look:V(1,0,0)}, body=c.tilt;
-  c.g.add(body); const fl=d.fluffy?1:0, k=(id,f)=>cache[shapeId+fl+id]??=f(), dim=V(p.L,p.R,p.R*.95);
-  c.B=curve(); body.add(part(k('body',()=>soft(p.L*2,u=>p.R*(.97+.09*Math.cos((u-.12)*6)+.12*fl),u=>p.R*(.93+.10*Math.cos((u-.1)*6)+.14*fl),{N:30,M:24,blunt:2.7,fluff:.05*fl})),d.coat,d.col,{part:0,tex,own:d.own,amt:d.amt,soft:true,f:c.B,dim,gloss:fl?0:.35}));
+  c.g.add(body); const fl=d.fluffy?1:0, k=(id,f)=>cache[shapeId+fl+(tex==1?'c':'')+id]??=f(), dim=V(p.L,p.R,p.R*.95);
+  c.B=curve(); body.add(part(k('body',()=>curled(tex,2.5,.10+.05*fl,dim,undefined,soft(p.L*2,u=>p.R*(.97+.09*Math.cos((u-.12)*6)+.12*fl),u=>p.R*(.93+.10*Math.cos((u-.1)*6)+.14*fl),{N:tex==1?66:30,M:tex==1?52:24,blunt:2.7,fluff:tex==1?0:.05*fl}))),d.coat,d.col,{part:0,tex,own:d.own,amt:d.amt,soft:true,f:c.B,dim,gloss:fl?0:.35}));
   for(let i=0;i<4;i++){ const hind=i>1, F=curve(), r=p.lr, paw=new THREE.Group();
-    body.add(part(k('leg'+hind,()=>soft(1,u=>r*(hind?lerp(1.75,.92,Math.min(1,u*1.7)):lerp(1.25,.95,u)),undefined,{blunt:4})),d.coat,d.col,{part:2,tex,own:d.own,amt:d.amt,soft:true,f:F,id:[0,1,2,0][i]}));
+    body.add(part(k('leg'+hind,()=>curled(tex,1.9,.17,V(1,r,r),2,soft(1,u=>r*(hind?lerp(1.75,.92,Math.min(1,u*1.7)):lerp(1.25,.95,u)),undefined,tex==1?{blunt:4,N:34,M:28}:{blunt:4}))),d.coat,d.col,{part:2,tex,own:d.own,amt:d.amt,soft:true,f:F,dim:tex==1?V(1,r,r):undefined,id:[0,1,2,0][i]}));
     const m=part(ball,'flat',d.paw); m.scale.set(r*1.38,r*.86,r*(d.poly?1.42:1.16)); m.position.set(r*.35,r*.80,0); paw.add(m);
     const toes=part(k('toes'+(d.poly?5:4),()=>mergeGeometries((d.poly?[-2,-.68,.68,2]:[-1,1]).map(q=>new THREE.TubeGeometry(new THREE.CatmullRomCurve3([V(r*1.42,r*1.28,q*r*.36),V(r*1.70,r*.92,q*r*.38),V(r*1.68,r*.5,q*r*.37)]),6,r*.07,5)))),'flat','#'+C(d.paw).multiply(C('#8f6a88')).getHexString(),{line:false}); paw.add(toes);
     body.add(paw); c.legs.push({F,paw,hind,s:i%2?-1:1}); }
-  c.T=curve(); { const r=p.lr*(T0=='pom'?1.85:T0=='bob'?1.15:T0=='none'?.8:fl?2.1:.95); if(T0!='none') body.add(part(k('tail',()=>soft(1,u=>r*(T0=='pom'?.75+.45*Math.sin(Math.PI*u):fl?.55+.65*Math.sin(Math.min(1,u*1.15)*2.6):lerp(1.05,.86,u)),undefined,{N:34,blunt:5,fluff:T0=='pom'?.16:.12*fl})),d.coat,d.col,{part:3,tex,own:d.own,amt:d.amt,soft:true,f:c.T})); }
+  c.T=curve(); { const r=p.lr*(T0=='pom'?1.85:T0=='bob'?1.15:T0=='none'?.8:fl?2.1:.95); if(T0!='none') body.add(part(k('tail',()=>curled(tex,2.1,fl?.24:.19,V(1,r,r),1,soft(1,u=>r*(T0=='pom'?.75+.45*Math.sin(Math.PI*u):fl?.55+.65*Math.sin(Math.min(1,u*1.15)*2.6):lerp(1.05,.86,u)),undefined,{N:tex==1?60:34,M:tex==1?30:14,blunt:5,fluff:tex==1?0:T0=='pom'?.16:.12*fl}))),d.coat,d.col,{part:3,tex,own:d.own,amt:d.amt,soft:true,f:c.T,dim:tex==1?V(1,r,r):undefined})); }
   // the head
   const h=c.head=new THREE.Group(); body.add(h); h.scale.set(1,1,1).multiplyScalar(p.head); if(d.flat) h.scale.multiply(V(.97,.96,1.05)); if(d.build=='long') h.scale.multiply(V(1.02,.98,.95));
-  h.add(part(headGeo(),d.coat,d.col,{part:1,tex,own:d.own,amt:d.amt,cheek:V(front(-.27,.60),-.27,.60),cheekR:.135,gloss:.35}));
+  h.add(part(tex==1?headCurl():headGeo(),d.coat,d.col,{part:1,tex,own:d.own,amt:d.amt,cheek:V(front(-.27,.60),-.27,.60),cheekR:.135,gloss:.35}));
   const muzCol=d.muz?d.muz:d.coat=='calico'?'#fffaf0':d.coat=='point'?d.col[1]:d.coat=='locket'?'#5b5480':d.col[1]=='#ffab57'?'#fffaf0':d.col[1], px=front(-.25,.13)-.045-(d.flat?.06:0);
   const muz=(y,z)=>{ const q=1-((y+.25)/.145)**2-((Math.abs(z)-.125)/.175)**2; return Math.max(q>0?px+.175*Math.sqrt(q):0,front(y,z)); };
   const L=[]; for(const s of [1,-1]) L.push([new THREE.SphereGeometry(1,22,16).scale(.175,.145,.175).translate(px,-.25,s*.125),muzCol]);
@@ -825,7 +867,7 @@ function makeCat(d,shapeId,eyes){
   }
   if(fl){ const tuft=(n,r,len,w)=>fin(Array.from({length:3},(_,i)=>[lerp(-w,w,i/2),0]),Array.from({length:n*2+1},(_,i)=>{ const a=lerp(-1,1,i/(n*2)); return [a*w*1.05,-(i%2?len:len*.62)*(1-.35*a*a)]; }),r,40,8);
     for(const s of [1,-1]){ const q=part(k('cheek',()=>tuft(3,.10,.34,.26)),'flat',d.col[0]); q.position.set(.02,-.12,s*.90); q.rotation.set(s*-.95,0,s*1.5*0+.5); q.rotation.order='YXZ'; h.add(q); }
-    c.ruff=part(k('ruff',()=>{ const g=new THREE.SphereGeometry(1,48,20), a=g.attributes.position; for(let i=0;i<a.count;i++){ const x=a.getX(i),y=a.getY(i),z=a.getZ(i), w=Math.atan2(z,x), f=1+.13*Math.abs(Math.sin(w*5))*THREE.MathUtils.smoothstep(-y,-.2,.6); a.setXYZ(i,x*f,y*(1+.10*Math.abs(Math.sin(w*5))),z*f); } g.computeVertexNormals(); return g; }),'flat',d.ruff?d.ruff:d.coat=='mitted'?'#ffffff':['point','van','calico'].includes(d.coat)?d.col[0]:d.col[1]); body.add(c.ruff); }
+    c.ruff=part(k('ruff',()=>{ const g=new THREE.SphereGeometry(1,48,20), a=g.attributes.position; for(let i=0;i<a.count;i++){ const x=a.getX(i),y=a.getY(i),z=a.getZ(i), w=Math.atan2(z,x), f=1+.13*Math.abs(Math.sin(w*5))*THREE.MathUtils.smoothstep(-y,-.2,.6); a.setXYZ(i,x*f,y*(1+.10*Math.abs(Math.sin(w*5))),z*f); } g.computeVertexNormals(); return tex==1?curly(new THREE.SphereGeometry(1,64,44),2.6,.13,{x:1,y:1,z:1,all:1,seam:65}):g; }),'flat',d.ruff?d.ruff:d.coat=='mitted'?'#ffffff':['point','van','calico'].includes(d.coat)?d.col[0]:d.col[1],{tex:tex==1?1:0}); body.add(c.ruff); }
   c.now=pose(c,d.pose); c.to=c.now.slice(); c.name=d.pose; return c;
 }
 
@@ -2125,22 +2167,22 @@ function dreamAt(x,y){ for(const b of bubbles2) if(b.k&&b.s.visible){ const q=on
 function tellDream(k){ const b=bubbles2.find(q=>q.k==k); if(!b?.what) return false; const L=b.L; say(nameOf(k)+' is dreaming about '+L.map(w=>dreamWords(w,id=>save.names[id]||DEFS[id].name)).join(' and ')+'.'); jot('dream-'+k.id+'-'+dayOf(Date.now()),tag(k.id)+' had a dream about '+L.map(w=>dreamWords(w,tag)).join(' and ')+'.',[face2(k.id)]); chirp('purr',k.pos,voiceOf(k),.7); return true; }
 /* ---------- Design A Cat: bring your own cat to the cafe, by hand or with help from a photo ---------- */
 const OWNS={max:8, coats:{ // name, and what each of its three colors is for
-  flat:['Solid',['Coat']],tabby:['Striped',['Coat','Light Fur','Stripes']],marble:['Marbled',['Coat','Light Fur','Swirls']],spots:['Spotted',['Coat','Light Fur','Spots']],rosette:['Rosettes',['Coat','Light Fur','Rosettes']],ticked:['Flecked',['Coat','Light Fur','Flecks']],
+  flat:['Solid',['Coat']],tabby:['Striped',['Coat','Light Fur','Stripes']],mackerel:['Mackerel Tabby',['Coat','Light Fur','Stripes']],marble:['Marbled',['Coat','Light Fur','Swirls']],spots:['Spotted',['Coat','Light Fur','Spots']],rosette:['Rosettes',['Coat','Light Fur','Rosettes']],ticked:['Flecked',['Coat','Light Fur','Flecks']],
   tuxedo:['Tuxedo',['Coat','White Parts']],calico:['Calico',['Coat','First Patches','More Patches']],van:['Capped',['Coat','Cap','Tail Rings']],point:['Colorpoint',['Coat','Face And Paws','Back']],smoke:['Smoky',['Coat','Light Fur','Tail Rings']],shaded:['Shaded',['Coat','Light Fur','Shading']]},
  fur:['#fffdf8','#fff1dc','#fbdcb4','#f3c58c','#ffa95c','#e8843a','#c98a4e','#b5703f','#cfa679','#a98264','#8a5f48','#6b4838','#4a3230','#38262b','#4a4468','#474463','#5f5b70','#7f88a2','#8f9cc0','#a9b3cb','#cdd2de','#d7c3d2','#c3a3b3','#8d6a6e'],
  eyes:['#4f9e58','#8fc04a','#c3cf3a','#e0b52c','#c98a12','#b5641f','#7a4a2c','#3aa6a6','#6cc0e8','#2f78c9','#8a7fd6','#7f8a94'], noses:['#ff8f9e','#e08a9c','#c4705c','#8a5348','#4a3038'],
  build:{round:'Round',cobby:'Extra Round',slim:'Slim',long:'Long And Slender',classic:'Sporty',short:'Short Legs'}, size:{'0.86':'Tiny','0.93':'Small','1':'Medium','1.07':'Big','1.13':'Grand'}, fur2:{short:'Short',long:'Long And Fluffy',curly:'Curly',curlong:'Long Curls',wiry:'Springy',bare:'No Fur'}, ears:{small:'Small',mid:'Medium',big:'Big',huge:'Very Big',fold:'Folded',curl:'Curled'}, tail:{long:'Long',bob:'Short',pom:'Pompom',none:'No Tail'},
  like:{marmalade:'Bold And Cuddly',domino:'Dapper And Playful',patches:'Sunny And Silly',juno:'Clever And Chatty',duchess:'Calm And Queenly',midnight:'Shy But Brave'}, socks:{'0':'None','0.3':'Short','0.52':'Tall'}, amt:{'0.42':'A Few','0.6':'Even','0.76':'Lots'}};
 const isCol=c=>typeof c=='string'&&/^#[0-9a-f]{6}$/i.test(c), oneOf=(o,k,d)=>Object.hasOwn(o,String(k))?String(k):d;
-const newOwn=()=>({name:'',kind:'',text:'',coat:'tabby',c:['#ffa95c','#fff1dc','#e8843a'],m:'',ear:'',paw:'',eye:'#8fc04a',eye2:'',nose:'#ff8f9e',white:'#ffffff',amt:'0.6',socks:'0',bib:0,belly:0,chin:0,blaze:0,tip:0,build:'round',size:'1',fur:'short',ears:'mid',tail:'long',tufts:0,toes:0,flat:0,like:'marmalade',toy:'yarn',treat:'cloud',q:['box','biscuits'],bday:''});
+const newOwn=()=>({name:'',kind:'',text:'',coat:'tabby',c:['#ffa95c','#fff1dc','#e8843a'],m:'',ear:'',paw:'',eye:'#8fc04a',eye2:'',nose:'#ff8f9e',white:'#ffffff',amt:'0.6',socks:'0',bib:0,belly:0,chin:0,blaze:0,tip:0,ginger:0,build:'round',size:'1',fur:'short',ears:'mid',tail:'long',tufts:0,toes:0,flat:0,like:'marmalade',toy:'yarn',treat:'cloud',q:['box','biscuits'],bday:''});
 function tidyLook(o){ const n=newOwn(), O=OWNS, str=(s,l)=>typeof s=='string'?s.trim().slice(0,l):''; if(!o||typeof o!='object') return n; const opt=c=>isCol(c)?c:'';
-  return {name:str(o.name,18),kind:str(o.kind,30),text:str(o.text,90),coat:oneOf(O.coats,o.coat,n.coat),c:[0,1,2].map(i=>isCol(o.c?.[i])?o.c[i]:n.c[i]),m:opt(o.m),ear:opt(o.ear),paw:opt(o.paw),eye:opt(o.eye)||n.eye,eye2:opt(o.eye2),nose:opt(o.nose)||n.nose,white:opt(o.white)||n.white,amt:oneOf(O.amt,o.amt,n.amt),socks:oneOf(O.socks,o.socks,'0'),...Object.fromEntries(['bib','belly','chin','blaze','tip','tufts','toes','flat'].map(k=>[k,o[k]?1:0])),build:oneOf(O.build,o.build,n.build),size:oneOf(O.size,o.size,n.size),fur:oneOf(O.fur2,o.fur,n.fur),ears:oneOf(O.ears,o.ears,n.ears),tail:oneOf(O.tail,o.tail,n.tail),like:oneOf(O.like,o.like,n.like),toy:oneOf(TOYS,o.toy,n.toy),treat:oneOf(BAKES,o.treat,n.treat),q:[...new Set((Array.isArray(o.q)?o.q:[]).filter(q=>Object.hasOwn(QUIRKS,q)))].concat(n.q).filter((q,i,L)=>L.indexOf(q)==i).slice(0,2),bday:/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(o.bday)?o.bday:''}; }
+  return {name:str(o.name,18),kind:str(o.kind,30),text:str(o.text,90),coat:oneOf(O.coats,o.coat,n.coat),c:[0,1,2].map(i=>isCol(o.c?.[i])?o.c[i]:n.c[i]),m:opt(o.m),ear:opt(o.ear),paw:opt(o.paw),eye:opt(o.eye)||n.eye,eye2:opt(o.eye2),nose:opt(o.nose)||n.nose,white:opt(o.white)||n.white,amt:oneOf(O.amt,o.amt,n.amt),socks:oneOf(O.socks,o.socks,'0'),...Object.fromEntries(['bib','belly','chin','blaze','tip','ginger','tufts','toes','flat'].map(k=>[k,o[k]?1:0])),build:oneOf(O.build,o.build,n.build),size:oneOf(O.size,o.size,n.size),fur:oneOf(O.fur2,o.fur,n.fur),ears:oneOf(O.ears,o.ears,n.ears),tail:oneOf(O.tail,o.tail,n.tail),like:oneOf(O.like,o.like,n.like),toy:oneOf(TOYS,o.toy,n.toy),treat:oneOf(BAKES,o.treat,n.treat),q:[...new Set((Array.isArray(o.q)?o.q:[]).filter(q=>Object.hasOwn(QUIRKS,q)))].concat(n.q).filter((q,i,L)=>L.indexOf(q)==i).slice(0,2),bday:/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(o.bday)?o.bday:''}; }
 const shift=(c,f)=>'#'+C(c).lerp(C(f>0?'#ffffff':'#2a1c26'),Math.abs(f)).getHexString();
-function ownDef(id,o){ const b=CATS.find(c=>c.id==o.like), solid=o.coat=='flat', c=solid?[o.c[0],shift(o.c[0],.14),o.c[0]]:o.c, mask=o.coat=='point', cal=o.coat=='calico', tux=o.coat=='tuxedo', lum=C(c[0]).getHSL({}).l, any=o.socks!='0'||o.bib||o.belly||o.chin||o.blaze||o.tip, ear=o.ear||(mask||cal||o.coat=='van'?c[1]:c[0]);
+function ownDef(id,o){ const b=CATS.find(c=>c.id==o.like), solid=o.coat=='flat', c=solid?[o.c[0],shift(o.c[0],.14),o.c[0]]:o.c, mask=o.coat=='point', cal=o.coat=='calico', tux=o.coat=='tuxedo', lum=C(c[0]).getHSL({}).l, any=o.socks!='0'||o.bib||o.belly||o.chin||o.blaze||o.tip||o.ginger, ear=o.ear||(o.coat=='mackerel'?'#'+C(c[0]).lerp(C(c[2]),.34).getHexString():mask||cal||o.coat=='van'?c[1]:c[0]);
   const look=JSON.stringify(o); let h=7; for(const q of look) h=(h*33+q.charCodeAt(0))>>>0;
   return {id,look:h.toString(36),name:o.name||'My Cat',kind:o.kind||'Much Loved Cat',tone:'One Of A Kind',text:o.text||'Loved at home, and now loved here too.',coat:o.coat,col:tux?[c[0],c[1],c[0]]:c,amt:+o.amt,iris:o.eye,iris2:o.eye,irisB:o.eye2||undefined,like:o.like,toy:o.toy,treat:o.treat,quirks:o.q,fluffy:o.fur=='long'||o.fur=='curlong',tex:{curly:1,curlong:1,wiry:2,bare:4}[o.fur]||0,build:o.build,size:+o.size,ears:o.ears,tail:o.tail,flat:!!o.flat,poly:!!o.toes,tufts:!!o.tufts,
-   ear,ear2:cal&&!o.ear?c[2]:undefined,paw:o.socks!='0'?o.white:o.paw||(mask||tux?c[1]:o.coat=='marble'?'#'+C(c[0]).lerp(C(c[1]),.42).getHexString():['tabby','smoke'].includes(o.coat)?c[1]:c[0]),lid:mask||cal?c[1]:c[0],lid2:cal?c[2]:undefined,muz:o.chin?o.white:o.m||(cal||o.coat=='van'?c[0]:c[1]),nose:o.nose,rim:o.coat=='marble'||lum<.36?'#33202a':'#6b4258',ruff:o.bib?o.white:undefined,pose:b.pose,hi:b.hi,
-   own:any?{white:o.white,mk:[+o.socks,o.bib?.75:0,o.blaze?.5:0,o.tip?.17:0],mk2:[o.belly,o.chin,0,0]}:undefined}; }
+   ear,ear2:cal&&!o.ear?c[2]:undefined,paw:o.socks!='0'?o.white:o.paw||(mask||tux?c[1]:['marble','mackerel'].includes(o.coat)?'#'+C(c[0]).lerp(C(c[1]),.42).getHexString():['tabby','smoke'].includes(o.coat)?c[1]:c[0]),lid:mask||cal?c[1]:c[0],lid2:cal?c[2]:undefined,muz:o.chin?o.white:o.m||(cal||o.coat=='van'?c[0]:c[1]),nose:o.nose,rim:['marble','mackerel'].includes(o.coat)||lum<.36?'#33202a':'#6b4258',ruff:o.bib?o.white:undefined,pose:b.pose,hi:b.hi,
+   own:any?{white:o.white,mk:[+o.socks,o.bib?.75:0,o.blaze?.5:0,o.tip?.17:0],mk2:[o.belly,o.chin,o.ginger,0]}:undefined}; }
 function tidyOwn(L){ const out={}; if(L&&typeof L=='object') for(const id of Object.keys(L).filter(i=>/^own-[a-z0-9]{1,24}$/.test(i)).slice(0,OWNS.max)){ out[id]=tidyLook(L[id]); DEFS[id]=ownDef(id,out[id]); } return out; }
 
 const dz={on:false,id:'',o:null,c:null,tab:'coat',yaw:-.75,spin:0,t:0,n:0,was:[],back:[],ph:null}, DTABS={coat:'Coat',colors:'Colors',marks:'Markings',face:'Eyes',shape:'Shape',about:'About'};
@@ -2161,11 +2203,11 @@ function chipRow(label,opts,val,fn){ const w=el('div','picks2'); w.setAttribute(
 function swatches(label,cols,val,fn,auto){ const w=el('div','sw'); w.setAttribute('role','group'); w.setAttribute('aria-label',label); if(auto!==undefined){ const b=el('button','btn auto',auto); b.setAttribute('aria-pressed',!val); b.onclick=()=>fn(''); w.append(b); } for(const c of cols){ const b=el('button'), i=el('i'); i.style.background=c; b.append(i); b.setAttribute('aria-label',label+' '+c); b.setAttribute('aria-pressed',c==val); b.onclick=()=>fn(c); w.append(b); } const mine=val&&!cols.includes(val), l=el('label','mix'), i=el('i'), p=el('input'); p.type='color'; p.value=val||'#ffa95c'; p.setAttribute('aria-label',label+', any color'); if(mine) i.style.background=val; l.classList.toggle('on',!!mine); p.oninput=()=>{ i.style.background=p.value; l.classList.add('on'); change(p.dataset.f,p.value,true); }; p.onchange=()=>dzUI(true); l.append(i,p); w.append(l); w.key=k=>{ p.dataset.f=k; return w; }; return w; }
 const h2=t=>el('h2','',t), tick2=(k,t)=>{ const b=el('button','btn',t); b.setAttribute('aria-pressed',!!dz.o[k]); b.onclick=()=>{ chirp('tick'); change(k,dz.o[k]?0:1); }; return b; };
 const pickS=(label,opts,val,fn)=>{ const s=el('select'); s.setAttribute('aria-label',label); for(const [k,t] of opts) s.append(new Option(t,k)); s.value=val; s.onchange=()=>fn(s.value); return s; };
-let thumbN=0; async function coatPics(L){ const n=++thumbN; for(const [cv2,coat] of L){ if(n!=thumbN||!dz.on) return; const o={...dz.o,coat,socks:'0',bib:0,belly:0,chin:0,blaze:0,tip:0}, d=ownDef('own-t',o), key='dz-'+d.look; if(!photos[key]){ const c=makeCat(d,'round','toy'); await paint(c.g,2500); if(n!=thumbN||!dz.on){ c.g.traverse(m=>m.material?.dispose()); return; } setPose(c,'stand'); c.now=c.to.slice(); c.blink=5; c.look.set(.4,0,1); c.g.rotation.y=-.42; c.turn=-.35; draw(c,.001,0); photos[key]=snapshot(c.g,V(.12,1.35,6.7),V(.12,.90,0),.0034); } cv2.getContext('2d').putImageData(photos[key],0,0); await new Promise(f=>setTimeout(f,12)); } }
+let thumbN=0; async function coatPics(L){ const n=++thumbN; for(const [cv2,coat] of L){ if(n!=thumbN||!dz.on) return; const o={...dz.o,coat,socks:'0',bib:0,belly:0,chin:0,blaze:0,tip:0,ginger:0}, d=ownDef('own-t',o), key='dz-'+d.look; if(!photos[key]){ const c=makeCat(d,'round','toy'); await paint(c.g,2500); if(n!=thumbN||!dz.on){ c.g.traverse(m=>m.material?.dispose()); return; } setPose(c,'stand'); c.now=c.to.slice(); c.blink=5; c.look.set(.4,0,1); c.g.rotation.y=-.42; c.turn=-.35; draw(c,.001,0); photos[key]=snapshot(c.g,V(.12,1.35,6.7),V(.12,.90,0),.0034); } cv2.getContext('2d').putImageData(photos[key],0,0); await new Promise(f=>setTimeout(f,12)); } }
 function dzUI(stay){ const B=$('#dbody'), o=dz.o, top=B.scrollTop, N=$('#dtabs'); if(!N.children.length) for(const k in DTABS){ const b=el('button','btn',DTABS[k]); b.setAttribute('role','tab'); b.dataset.t=k; b.onclick=()=>{ dz.tab=k; dzUI(); }; N.append(b); } for(const b of N.children) b.setAttribute('aria-selected',b.dataset.t==dz.tab); $('#dzundo').disabled=!dz.was.length; $('#design').classList.toggle('photoing',!!dz.ph); if(dz.ph) return photoUI(); B.replaceChildren(); const add=(...L)=>B.append(...L);
   if(dz.tab=='coat'){ add(el('p','',dz.hint||'Choose the coat that looks most like your cat. Colors come next.')); const g=el('div','coats'), L=[]; for(const k in OWNS.coats){ const b=el('button','btn'), c=el('canvas'); c.width=c.height=192; c.setAttribute('aria-hidden','true'); b.append(c,el('span','',OWNS.coats[k][0])); b.setAttribute('aria-pressed',k==o.coat); b.onclick=()=>{ chirp('tick'); dz.hint=''; change('coat',k); }; g.append(b); L.push([c,k]); } add(g); if(['marble'].includes(o.coat)) add(h2('How Many Swirls'),chipRow('How many swirls',OWNS.amt,o.amt,k=>change('amt',k))); coatPics(L); }
   if(dz.tab=='colors'){ OWNS.coats[o.coat][1].forEach((t,i)=>add(h2(t),swatches(t,OWNS.fur,o.c[i],c=>change('c'+i,c)).key('c'+i))); for(const [k,t] of [['m','Muzzle'],['ear','Ears'],['paw','Paws']]) if(!(k=='m'&&o.chin)&&!(k=='paw'&&o.socks!='0')) add(h2(t),swatches(t,OWNS.fur,o[k],c=>change(k,c),'Match').key(k)); }
-  if(dz.tab=='marks'){ add(el('p','','White or pale markings, painted over the coat.')); const g=el('div','picks2'); g.append(tick2('chin','Chin'),tick2('blaze','Blaze'),tick2('bib','Bib'),tick2('belly','Tummy'),tick2('tip','Tail Tip')); add(g,h2('Socks'),chipRow('Socks',OWNS.socks,o.socks,k=>change('socks',k)),h2('Marking Color'),swatches('Marking color',['#ffffff','#fffaf0','#fff1dc','#fbdcb4','#e9e6f2'],o.white,c=>change('white',c)).key('white')); }
+  if(dz.tab=='marks'){ add(el('p','','White or pale markings, painted over the coat, and warm ginger patches for a tortie or torbie.')); const g=el('div','picks2'); g.append(tick2('chin','Chin'),tick2('blaze','Blaze'),tick2('bib','Bib'),tick2('belly','Tummy'),tick2('tip','Tail Tip'),tick2('ginger','Ginger Patches')); add(g,h2('Socks'),chipRow('Socks',OWNS.socks,o.socks,k=>change('socks',k)),h2('Marking Color'),swatches('Marking color',['#ffffff','#fffaf0','#fff1dc','#fbdcb4','#e9e6f2'],o.white,c=>change('white',c)).key('white')); }
   if(dz.tab=='face') add(h2('Eye Color'),swatches('Eye color',OWNS.eyes,o.eye,c=>change('eye',c)).key('eye'),h2('The Other Eye'),swatches('The other eye',OWNS.eyes,o.eye2,c=>change('eye2',c),'Same').key('eye2'),h2('Nose'),swatches('Nose',OWNS.noses,o.nose,c=>change('nose',c)).key('nose'));
   if(dz.tab=='shape'){ for(const [t,k,O] of [['Body','build','build'],['Size','size','size'],['Fur','fur','fur2'],['Ears','ears','ears'],['Tail','tail','tail']]) add(h2(t),chipRow(t,OWNS[O],o[k],v=>change(k,v))); const g=el('div','picks2'); g.append(tick2('tufts','Ear Tufts'),tick2('flat','Flat Face'),tick2('toes','Extra Toes')); add(h2('Little Extras'),g); }
   if(dz.tab=='about'){ const inp=(k,t,max,ph)=>{ const l=el('label','field'), i=el('input'); i.value=o[k]; i.maxLength=max; i.placeholder=ph; i.autocomplete='off'; i.oninput=()=>{ o[k]=i.value; }; i.onkeydown=e=>{ if(e.key=='Enter') i.blur(); }; l.append(el('b','',t),i); return l; }, sel=(t,s)=>{ const l=el('label','field'); l.append(el('b','',t),s); return l; }, br=inp('kind','Breed',30,'Marbled Bengal, Rescue, A Mystery…'), dl=el('datalist'); dl.id='dzbreeds'; dl.append(...[...new Set(BREEDS.map(d=>d.kind))].map(k=>new Option(k))); br.querySelector('input').setAttribute('list','dzbreeds');
@@ -2187,7 +2229,7 @@ function sampleAt(px,py,role){ const c=dz.ph.c, r=Math.max(2,Math.round(Math.max
 /* photo colors are darker and duller than the paint in this cafe, so they are lifted a little */
 function toPaint(rgb,role){ const c=new THREE.Color(), [r,g,b]=rgb.map(v=>v/255), M=Math.max(r,g,b), m=Math.min(r,g,b), l=(M+m)/2, s=M==m?0:(M-m)/(1-Math.abs(2*l-1)), h=M==m?0:((M==r?(g-b)/(M-m)+6:M==g?(b-r)/(M-m)+2:(r-g)/(M-m)+4)%6)/6; let L=.07+1.01*l**.84-(role=='c2'?.035:0), S=s*(l<.14?.55:1.02); if(role=='eye'){ L=clamp(L,.40,.56); S=clamp(s*1.5,.46,.85); } else if(role=='m'){ L=Math.min(.97,L+.12); S*=.75; } else if(role=='c1') L=Math.min(.95,L+.10); else if(role=='nose'){ L=clamp(L,.26,.74); S=Math.min(.75,S*1.1); } L=clamp(L,.17,.97); S=clamp(S,0,.82); const a=S*Math.min(L,1-L), f=n=>{ const k=(n+h*12)%12; return Math.round(255*clamp(L-a*Math.max(-1,Math.min(k-3,9-k,1)),0,1)).toString(16).padStart(2,'0'); }; return '#'+f(0)+f(8)+f(4); }
 const light2=c=>{ const n=parseInt(c.slice(1),16); return (n>>16)*.3+(n>>8&255)*.59+(n&255)*.11; };
-function tapped(px,py){ const p=dz.ph, role=TAPS[p.at][0]; if(px<0||py<0||px>=p.c.width||py>=p.c.height) return; const col=toPaint(sampleAt(px,py,role),role); p.raw[role]=col; p.pins[role]=[px,py]; const o=dz.o; if(role=='c0'||role=='c2'){ let a=p.raw.c0, b=p.raw.c2; if(a&&b&&['tabby','marble','spots','rosette','ticked'].includes(o.coat)&&light2(a)<light2(b)) [a,b]=[b,a]; if(a) o.c[0]=a; if(b) o.c[2]=b; if(!p.raw.c1&&a) o.c[1]=shift(o.c[0],.62); } else if(role=='c1') o.c[1]=col; else o[role]=col; chirp('tick'); buzz(12); const next=TAPS.findIndex((q,i)=>i>p.at&&!p.raw[q[0]]); if(next>0) p.at=next; clearTimeout(dz.w8); dz.w8=setTimeout(remodel,40); photoUI(); }
+function tapped(px,py){ const p=dz.ph, role=TAPS[p.at][0]; if(px<0||py<0||px>=p.c.width||py>=p.c.height) return; const col=toPaint(sampleAt(px,py,role),role); p.raw[role]=col; p.pins[role]=[px,py]; const o=dz.o; if(role=='c0'||role=='c2'){ let a=p.raw.c0, b=p.raw.c2; if(a&&b&&['tabby','mackerel','marble','spots','rosette','ticked'].includes(o.coat)&&light2(a)<light2(b)) [a,b]=[b,a]; if(a&&b&&['tabby','mackerel','marble','spots','rosette','ticked'].includes(o.coat)) for(let i=0;i<14&&light2(a)-light2(b)<68;i++){ const q=C(a), h={}; q.getHSL(h); q.setHSL(h.h,h.s,Math.min(.9,h.l+.025)); a='#'+q.getHexString(); } /* in a dim photo the coat and its stripes look alike, so the coat is lifted until they can be told apart */ if(a) o.c[0]=a; if(b) o.c[2]=b; if(!p.raw.c1&&a) o.c[1]=shift(o.c[0],.62); } else if(role=='c1') o.c[1]=col; else o[role]=col; chirp('tick'); buzz(12); const next=TAPS.findIndex((q,i)=>i>p.at&&!p.raw[q[0]]); if(next>0) p.at=next; clearTimeout(dz.w8); dz.w8=setTimeout(remodel,40); photoUI(); }
 function photoUI(){ const B=$('#dbody'), p=dz.ph, g=el('div','taps'); B.replaceChildren(el('p','',TAPS[p.at][2]+' Two fingers zoom in.')); TAPS.forEach(([k,t],i)=>{ const b=el('button','btn'), d=el('i'); if(p.raw[k]) d.style.background=p.raw[k]; else d.className='no'; b.append(d,el('span','',t)); b.setAttribute('aria-pressed',i==p.at); b.onclick=()=>{ p.at=i; photoUI(); }; g.append(b); }); const w=el('div','picks2'), a=el('button','btn','Another Photo'), u=el('button','btn hot','Use These Colors'); a.onclick=()=>$('#dzfile').click(); u.onclick=()=>{ dz.ph=null; dz.tab='coat'; dz.hint='These are all in your cat’s colors. Which one looks most like yours?'; dzUI(); }; w.append(a,u); B.append(g,w); $('#dzundo').disabled=true; requestAnimationFrame(shotDraw); }
 const shotFit=()=>{ const v=$('#dshot'), p=dz.ph, r=v.getBoundingClientRect(), k=Math.min(r.width/p.c.width,r.height/p.c.height)*p.z; return {r,k,ox:r.width/2-p.px*k,oy:r.height/2-p.py*k}; };
 function shotDraw(){ const p=dz.ph; if(!p) return; const v=$('#dshot'), q=Math.min(2,devicePixelRatio||1), f=shotFit(), w=Math.round(f.r.width*q), h=Math.round(f.r.height*q); if(v.width!=w||v.height!=h){ v.width=w; v.height=h; } const x=v.getContext('2d'); x.setTransform(q,0,0,q,0,0); x.fillStyle='#d8c4f2'; x.fillRect(0,0,f.r.width,f.r.height); x.drawImage(p.c,f.ox,f.oy,p.c.width*f.k,p.c.height*f.k); for(const k in p.pins){ const [a,b]=p.pins[k], X=f.ox+a*f.k, Y=f.oy+b*f.k; x.beginPath(); x.arc(X,Y,8,0,7); x.fillStyle=p.raw[k]; x.fill(); x.lineWidth=3; x.strokeStyle='#fff'; x.stroke(); x.lineWidth=1.2; x.strokeStyle='#5a3350'; x.beginPath(); x.arc(X,Y,10,0,7); x.stroke(); }

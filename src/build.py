@@ -67,9 +67,9 @@ r("van:`","""marble:`
     float ch=smoothstep(.62,.74,q.x-.35*q.y); k=mix(k,smoothstep(.35,.60,sin(q.y*17.+3.*abs(q.z)+1.)),ch*step(q.y,.55)); float b=smoothstep(2.35,2.60,v); c=mix(c,uCol2,b); k*=1.-b*smoothstep(-.35,-.15,sin(q.x*17.+1.));
     return mix(c,d,k);
   #elif PART==2
-    float e=sin(vUv.y*6.283+uID*2.), k=smoothstep(.0,.18,sin(u*21.+1.3*e+uID)-mix(-1.25,.86,smoothstep(.05,.86,u))-.25+.4*uAmt); return mix(mix(uCol,uCol2,smoothstep(.72,.95,u)*.55),uCol3,k);
+    float e=sin(atan(q.y,q.z)+uID*2.), k=smoothstep(.0,.18,sin(u*21.+1.3*e+uID)-mix(-1.25,.86,smoothstep(.05,.86,u))-.25+.4*uAmt); return mix(mix(uCol,uCol2,smoothstep(.72,.95,u)*.55),uCol3,k);
   #else
-    float k=1.-smoothstep(.62,.76,sin(u*23.+.5+.7*sin(vUv.y*6.283)))*(1.-step(.70,u)); return mix(uCol,uCol3,k);
+    float k=1.-smoothstep(.62,.76,sin(u*23.+.5+.7*sin(atan(q.y,q.z))))*(1.-step(.70,u)); return mix(uCol,uCol3,k);
   #endif`,
 van:`""")
 r("uCheek,uDim; uniform float uCheekR,","uCheek,uDim,uCol4; uniform vec4 uMk,uMk2; uniform float uAmt,uCheekR,")
@@ -95,4 +95,59 @@ for i in (0,1,2,3): r("{part:%d,tex,"%i,"{part:%d,tex,own:d.own,amt:d.amt,"%i)
 r("d.coat=='point'||d.coat=='locket'?'#e08a9c':'#ff8f9e'","d.nose||(d.coat=='point'||d.coat=='locket'?'#e08a9c':'#ff8f9e')")
 r("'flat',d.coat=='locket'||d.coat=='tuxedo'?'#2a2542':'#6b4258'","'flat',d.rim||(d.coat=='locket'||d.coat=='tuxedo'?'#2a2542':'#6b4258')")
 r("d.coat=='mitted'?'#ffffff':['point'","d.ruff?d.ruff:d.coat=='mitted'?'#ffffff':['point'")
+# the mackerel tabby: narrow broken stripes, a dark spine, an M over the eyes, lines sweeping back from them, and pale spectacles
+r("van:`","""mackerel:`
+  float tk=smoothstep(.62,.80,sin(q.x*37.+sin(q.y*19.+q.z*11.)*2.)*sin(q.y*29.-q.z*23.+q.x*9.));
+  #if PART==1
+    float a=abs(q.z), fr=smoothstep(.02,.22,q.x); vec3 c=mix(uCol,mix(uCol,uCol3,.30),smoothstep(.25,.62,q.y)*.8+.25*(1.-fr)); c=mix(c,uCol3,tk*.22*smoothstep(.0,.3,q.y+.5*(1.-fr)));
+    c=mix(c,uCol2,1.-smoothstep(-.36,-.22,q.y+.55*a*a-.02*sin(q.z*12.))); float ring=length(vec2(a-.43,(q.y-.085)*.88)); c=mix(c,uCol2,.80*(1.-smoothstep(.325,.375,ring))*(1.-.75*smoothstep(.22,.34,q.y))*smoothstep(.12,.22,a)*fr);
+    float hi=q.y-.24*a, m=.012*sin(q.y*27.), k=0.; vec3 L=abs(vec3(a-.055-m-.05*(q.y-.4),a-.165-m-.16*(q.y-.4),a-.285-m-.30*(q.y-.4))); float top=smoothstep(.34,.40,hi);
+    k=(1.-smoothstep(.024,.040,min(L.x,min(L.y,L.z))))*mix(1.,top,fr)*smoothstep(-.50,-.30,q.y); k=max(k,(1.-smoothstep(.020,.038,abs(a-.44-.10*sin(q.y*5.))))*(1.-fr)*smoothstep(-.45,-.25,q.y));
+    k=max(k,(1.-smoothstep(.022,.038,abs(q.y-.355-.55*abs(a-.165))))*step(a,.29)*step(.045,a)*fr);
+    float y1=q.y+.02-.26*(q.x-.2)+.025*sin(q.x*11.), w1=.030-.012*q.x; k=max(k,(1.-smoothstep(w1,w1+.018,min(abs(y1),min(abs(y1+.145),abs(y1+.275)+.008))))*smoothstep(.62,.69,a+.05*q.x)*smoothstep(-.50,-.36,q.x));
+    k=max(k,.35*(1.-smoothstep(.055,.085,abs(a-.10)))*smoothstep(-.14,-.04,q.y)*(1.-smoothstep(.22,.36,q.y))*fr); return mix(c,uCol3,k*.94);
+  #elif PART==0
+    float sg=q.z<0.?1.:0., v=abs(atan(q.z,q.y)), x=q.x*23.+1.1*sin(v*1.9+sg*.9)+.55*sin(q.x*6.+v*3.1+sg*2.), id=floor(x/6.2832+.25); vec3 c=mix(uCol,mix(uCol,uCol3,.30),1.-smoothstep(.25,1.25,v)); c=mix(c,uCol3,tk*.26);
+    float b=smoothstep(2.30,2.62,v+.06*sin(q.x*13.)); c=mix(c,uCol2,b);
+    float gap=sin(v*5.1+id*2.4+sg*1.7), k=smoothstep(.42+.34*smoothstep(.1,.9,gap),.78+.22*smoothstep(.1,.9,gap),sin(x)); k*=1.-smoothstep(.86,.98,gap)*smoothstep(.5,.8,v); k*=1.-.75*b;
+    k=max(k,1.-smoothstep(.13+.025*sin(q.x*21.),.22+.025*sin(q.x*21.),v)); k=max(k,.8*(1.-smoothstep(.035,.075,abs(v-.40-.04*sin(q.x*9.))))*smoothstep(-.1,.3,sin(q.x*15.+sg)));
+    float ch=smoothstep(.70,.80,q.x-.30*q.y)*step(q.y,.6); k=mix(k,smoothstep(.55,.80,sin(q.y*13.+2.*abs(q.z)+.6)),ch); k*=smoothstep(-1.,-.90,q.x); c=mix(uCol,c,smoothstep(-1.,-.90,q.x)); return mix(c,uCol3,k*.93);
+  #elif PART==2
+    float e=sin(atan(q.y,q.z)+uID*2.), k=smoothstep(.30,.62,sin(u*26.+.9*e+uID)-.55*smoothstep(.55,.90,u)); return mix(mix(mix(uCol,uCol3,.16*(1.-u)),uCol2,smoothstep(.68,.95,u)*.45),uCol3,max(k*.92,tk*.2));
+  #else
+    float k=smoothstep(.10,.42,sin(u*30.+.4)); k=max(k,smoothstep(.83,.86,u)); return mix(mix(uCol,uCol3,tk*.2),uCol3,k*.94);
+  #endif`,
+van:`""")
+r("float a=abs(q.z);\n  #if PART==0\n    float k=uMk.y","""float a=abs(q.z);
+  if(uMk2.z>.5){ vec3 g=q; float o=0.;
+    #if PART>1
+      g=vec3(u*3.+uID*2.1,normalize(q.yz+vec2(1e-5,0.))*.7);
+    #endif
+    o=sin(g.x*4.3+1.2*sin(g.z*3.1+.7)+1.)+.75*sin(g.y*3.9+g.z*2.7+.9*sin(g.x*3.)+.5)+.3*sin(g.x*11.+g.z*9.); c=mix(c,min(vec3(1.),c*vec3(1.30,.95,.52)+vec3(.10,.03,0.)),smoothstep(.40,1.05,o)*.85); }
+  #if PART==0
+    float k=uMk.y""")
+# curls: plump locks that bulge out of the coat, each with a swirl in it. CURL here and curlAt in the shapes agree on where the locks are.
+a=m.index("  #if TEX==1\n"); b=m.index("  #elif TEX==2"); m=m[:a]+"""  #if TEX==1
+    float S=CURLS; vec3 w=q*S, ce=floor(w), C1=vec3(0.); float d1=9., d2=9., h1=0.; for(int i=-1;i<2;i++) for(int j=-1;j<2;j++) for(int k=-1;k<2;k++){ vec3 g=ce+vec3(float(i),float(j),float(k)), h=fract(vec3(dot(g,vec3(.7549,.5698,.4301)),dot(g,vec3(.3247,.8193,.6717)),dot(g,vec3(.5497,.2451,.9126)))), o=g+.5+(h-.5)*.7; float d=dot(w-o,w-o); if(d<d1){ d2=d1; d1=d; C1=o; h1=h.x; } else if(d<d2) d2=d; }
+    d1=sqrt(d1); d2=sqrt(d2); vec3 nn=normalize(PART==1||PART<0?C1:vec3(0.,C1.y,C1.z)+.001), t1=normalize(cross(nn,PART==1||PART<0?vec3(.21,.31,.93):vec3(1.,0.,0.))), t2=cross(nn,t1), l=w-C1; vec2 f=vec2(dot(l,t1),dot(l,t2)); float r0=length(f), sp=abs(fract(r0*2.7-(h1>.5?1.:-1.)*atan(f.y,f.x)*.15915+h1)-.5)*2.;
+    float ln=(1.-smoothstep(.20,.40,sp))*smoothstep(.05,.13,r0)*(1.-smoothstep(.42,.58,r0)), cr=1.-smoothstep(.02,.20,d2-d1), hi=(1.-smoothstep(.16,.34,abs(sp-.78)))*smoothstep(.08,.16,r0)*(1.-smoothstep(.30,.50,r0))*smoothstep(-.1,.25,f.y+f.x*.3);
+    return mix(c*(1.-vec3(.24,.30,.20)*max(ln,cr*.42)*face),vec3(1.),hi*.20*face);
+"""+m[b:]
+for q,v in (("uniform float uMk_",""),): pass
+r("vec3 fur(vec3 c,vec3 q,float u){","#if PART==1\n  #define CURLS 2.7\n#elif PART==0\n  #define CURLS 2.5\n#elif PART==3\n  #define CURLS 2.1\n#elif PART==2\n  #define CURLS 1.9\n#else\n  #define CURLS 2.6\n#endif\nvec3 fur(vec3 c,vec3 q,float u){")
+r("const curve=()=>","""const fr1=x=>x-Math.floor(x); function curlAt(x,y,z,S){ x*=S; y*=S; z*=S; const X=Math.floor(x),Y=Math.floor(y),Z=Math.floor(z); let a=9,b=9; for(let i=-1;i<2;i++) for(let j=-1;j<2;j++) for(let k=-1;k<2;k++){ const g=X+i,h=Y+j,l=Z+k, d=(x-g-.5-(fr1(g*.7549+h*.5698+l*.4301)-.5)*.7)**2+(y-h-.5-(fr1(g*.3247+h*.8193+l*.6717)-.5)*.7)**2+(z-l-.5-(fr1(g*.5497+h*.2451+l*.9126)-.5)*.7)**2; if(d<a){ b=a; a=d; } else if(d<b) b=d; } a=Math.sqrt(a); b=Math.sqrt(b); return Math.sqrt(Math.min(1,(b-a)*2.1))*(1-.35*a); }
+function curly(g,S,amp,dim,tube){ const p=g.attributes.position, t=g.attributes.uv; for(let i=0;i<p.count;i++){ const x=p.getX(i),y=p.getY(i),z=p.getZ(i); let e,f=1; if(tube){ const u=t.getX(i); e=curlAt(u*2.6,y/dim.y*.68,z/dim.z*.68,S); f=Math.sin(Math.PI*u)**.4; if(tube==2) f*=1-THREE.MathUtils.smoothstep(u,.80,.95); } else e=curlAt(x/dim.x,y/dim.y,z/dim.z,S); if(tube===undefined&&dim.face){ const X=x, q=1-THREE.MathUtils.smoothstep(X-.75*Math.max(0,y-.15),.50,.66); f=q; } const k=1+amp*(e-.35)*f; p.setXYZ(i,dim.face||dim.all?x*k:x,y*k,z*k); } g.computeVertexNormals(); const n=g.attributes.normal, M=dim.seam; if(M) for(let i=0;i<p.count;i+=M){ const j=i+M-1; const v=V(n.getX(i)+n.getX(j),n.getY(i)+n.getY(j),n.getZ(i)+n.getZ(j)).normalize(); n.setXYZ(i,v.x,v.y,v.z); n.setXYZ(j,v.x,v.y,v.z); } return g; }
+const headCurl=()=>cache.headc??=(()=>{ const W=84, g=new THREE.SphereGeometry(1,W,60), p=g.attributes.position; for(let i=0;i<p.count;i++){ const x=p.getX(i),y=p.getY(i),z=p.getZ(i); p.setXYZ(i,x*.88,y*.82,z*(1+.09*THREE.MathUtils.smoothstep(-y,-.3,.6))); } return curly(g,2.7,.105,{x:1,y:1,z:1,face:1,seam:W+1}); })();
+const curve=()=>""")
+r("cache[shapeId+fl+id]","cache[shapeId+fl+(tex==1?'c':'')+id]"); r("part(headGeo(),d.coat","part(tex==1?headCurl():headGeo(),d.coat")
+r("q=vec3(u*2.6,sin(vUv.y*6.283),cos(vUv.y*6.283));","q=vec3(u*2.6,normalize(q.yz+vec2(1e-5,0.)));")
+r("#if TEX==1\n    float S=CURLS; vec3 w=q*S","#if TEX==1\n    #if PART>1\n      q.yz=vP.yz/uDim.yz*.68;\n    #endif\n    float S=CURLS; vec3 w=q*S")
+r("k('body',()=>soft(","k('body',()=>curled(tex,2.5,.10+.05*fl,dim,undefined,soft("); r("{N:30,M:24,blunt:2.7,fluff:.05*fl}))","{N:tex==1?66:30,M:tex==1?52:24,blunt:2.7,fluff:tex==1?0:.05*fl})))")
+r("k('leg'+hind,()=>soft(","k('leg'+hind,()=>curled(tex,1.9,.17,V(1,r,r),2,soft("); r("undefined,{blunt:4}))","undefined,tex==1?{blunt:4,N:34,M:28}:{blunt:4})))")
+r("k('tail',()=>soft(","k('tail',()=>curled(tex,2.1,fl?.24:.19,V(1,r,r),1,soft("); r("{N:34,blunt:5,fluff:T0=='pom'?.16:.12*fl}))","{N:tex==1?60:34,M:tex==1?30:14,blunt:5,fluff:tex==1?0:T0=='pom'?.16:.12*fl})))")
+r("soft:true,f:F,","soft:true,f:F,dim:tex==1?V(1,r,r):undefined,"); r("soft:true,f:c.T}","soft:true,f:c.T,dim:tex==1?V(1,r,r):undefined}")
+r("const headCurl=()=>","const curled=(tex,S,amp,dim,tube,g)=>tex==1?curly(g,S,amp,dim,tube):g;\nconst headCurl=()=>")
+r("a.setXYZ(i,x*f,y*(1+.10*Math.abs(Math.sin(w*5))),z*f); } g.computeVertexNormals(); return g; }),'flat',","a.setXYZ(i,x*f,y*(1+.10*Math.abs(Math.sin(w*5))),z*f); } g.computeVertexNormals(); return tex==1?curly(new THREE.SphereGeometry(1,64,44),2.6,.13,{x:1,y:1,z:1,all:1,seam:65}):g; }),'flat',")
+r("d.col[0]:d.col[1]); body.add(c.ruff)","d.col[0]:d.col[1],{tex:tex==1?1:0}); body.add(c.ruff)")
+m=m.replace('sin(vUv.y*19.)','sin(3.*atan(q.y,q.z))')
 open('../index.html','w',encoding='utf-8').write(open('head.html',encoding='utf-8').read().replace('<!--TITLE-->',open('title.html',encoding='utf-8').read().strip())+open('pre.js',encoding='utf-8').read()+m+open('main.js',encoding='utf-8').read().replace('//SEASONS//',open('seasons.js',encoding='utf-8').read()+open('trims.js',encoding='utf-8').read()+open('outfits.js',encoding='utf-8').read()+open('oven.js',encoding='utf-8').read()).replace('//TOYS//',open('toys.js',encoding='utf-8').read()+open('brush.js',encoding='utf-8').read()+open('petting.js',encoding='utf-8').read()+open('quirks.js',encoding='utf-8').read()+open('design.js',encoding='utf-8').read()).replace('//DRIFT//',open('drift.js',encoding='utf-8').read()).replace('//TITLE//',open('title.js',encoding='utf-8').read()).replace('//VISITORS//',open('visitors.js',encoding='utf-8').read()).replace('//DECOR//',open('decor.js',encoding='utf-8').read()+open('gifts.js',encoding='utf-8').read()+open('joys.js',encoding='utf-8').read()).replace('//MOMENTS//',open('moments.js',encoding='utf-8').read()).replace('//COZY//',open('cozy.js',encoding='utf-8').read()).replace('//UPSTAIRS//',open('up.js',encoding='utf-8').read()).replace('//WALLS//',open('walls.js',encoding='utf-8').read()).replace('//BREEDS//',open('breeds.js',encoding='utf-8').read()))

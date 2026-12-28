@@ -19,7 +19,7 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 - **A soft brush**: pick a cat, the view comes close, and you brush its fur while it purrs. Every cat has a favorite spot to find
 - **Petting and slow blinks**: stroke any cat and it leans in and purrs. Every cat has a favorite place to be petted, and holding still gets you a slow blink, which is how cats say "I love you"
 - **Quirks and dreams**: every cat has two funny habits to notice, such as singing, sneezing twice or wiggling both ears while asleep. Sleeping cats dream about their own day: the toy they chased, a friend they saw, a treat you baked
-- **Bring in your own cat**: design a cat by coat, colors, markings, eyes, shape, personality and habits, with a live preview. Or start from a photo and tap the fur, eyes and nose to match their colors. The photo stays on the device. Your cat then arrives at the garden gate
+- **Bring in your own cat**: design a cat by coat, colors, markings, eyes, shape, personality and habits, with a live preview. Or start from a photo and tap the fur, eyes and nose to match their colors. There are 13 coats, including marbled and mackerel tabby. The photo stays on the device. Your cat then arrives at the garden gate
 - **Outfits**: scarves, bows, bandanas, bell collars, flower garlands and three sweaters, in a few colors each. Buy one in the Shop and any cat can wear it, together with a hat. Clothes bend with the body, and front pieces hang and swing as a cat walks
 - **Six toys to play with together**: a Yarn Ball, Fish Wand, Bouncy Spring, Rainbow Coil, Wind-Up Mouse and Bubbles. Sometimes a cat brings one back to you
 - **Things to arrange** in the cafe, play room and garden, each in three colors
