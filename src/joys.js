@@ -2,7 +2,7 @@
 /* ---------- things that come and go (a cake, a basket of kittens): they take up room like any other thing, but are never saved or stored ---------- */
 function setTemp(kind,id,spots,extra){ const it=addItem({id,kind,pal:0,x:99,z:0,rot:0,zone:'room',temp:1,...extra}); for(const [x,z,m] of spots) if(place(it,x,z,0,m)){ survey(); if(allClear()){ seatItem(it); replan(); return it; } } dropTemp(it); return null; }
 function dropTemp(it){ const i=items.indexOf(it); if(i<0) return; items.splice(i,1); scene.remove(it.g); it.g.traverse(m=>{ m.geometry?.dispose(); m.material?.dispose(); }); if(held==it) select(null); replan(); }
-const quiet=()=>!tab&&!editing&&!walling&&!snapping&&!relaxing&&!ov.on&&!play.on&&$('#diary').hidden&&$('#meet').hidden&&$('#party').hidden&&$('#mood').hidden, free1=()=>quiet()&&$('#toast').hidden;
+const quiet=()=>!tab&&!dz.on&&!editing&&!walling&&!snapping&&!relaxing&&!ov.on&&!play.on&&$('#diary').hidden&&$('#meet').hidden&&$('#party').hidden&&$('#mood').hidden, free1=()=>quiet()&&$('#toast').hidden;
 const niceDay=t=>new Date(t).toLocaleDateString(undefined,{month:'long',day:'numeric'}), today2=()=>dayOf(Date.now()).slice(5);
 
 /* ---------- keepsakes: now and then a cat carries you something it found ---------- */

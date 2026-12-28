@@ -30,7 +30,7 @@ const NEW=[
  ['matilda','Matilda','Australian Mist','Peach Spotted','spots',['#f8dcc0','#fff8ee','#dca678'],GREEN,'patches','As easygoing as a long weekend.',{}],
  ['aria','Aria','Balinese','Seal Point','point',['#fff3e0','#7c5f66','#f3dfc8'],BLUE,'juno','Sings to the moon, the kettle and you.',{f:1,b:'long',e:'big'}],
  ['zuri','Zuri','Bengal','Brown Rosetted','rosette',['#f0b36c','#fff0d4','#5c3d34'],GREEN,'domino','Climbs first and plans later.',{b:'slim'}],
- ['mango','Mango','Bengal Longhair','Marbled','tabby',['#eeb270','#fff0d4','#74493a'],GOLD,'marmalade','A tiny jungle explorer in a very fancy coat.',{f:1}],
+ ['mango','Mango','Bengal Longhair','Marbled','marble',['#eeb270','#fff0d4','#74493a'],GOLD,'marmalade','A tiny jungle explorer in a very fancy coat.',{f:1}],
  ['temple','Pagoda','Birman','Seal Mitted','mitted',['#fff2de','#80646a','#f3dcc0'],BLUE,'duchess','Walks softly in four white slippers.',{f:1}],
  ['truffle','Truffle','Burmese','Sable','flat',['#6f4d46','#85605a','#6f4d46'],GOLD,'marmalade','Follows you from room to room, just in case.',{b:'cobby'}],
  ['sterling','Sterling','Burmilla','Silver Shaded','shaded',['#f1f2f6','#ffffff','#a9b0c2'],GREEN,'domino','Wears eyeliner and very good manners.',{}],

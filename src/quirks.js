@@ -12,7 +12,7 @@ const QUIRKS={ // row: how My Cafe tells it. saw: how the diary does
   ears:{row:'Wiggles both ears while asleep',saw:'wiggled both ears, fast asleep. It must have been a good dream.'},
   blep:{row:'Forgets to put that tongue away',saw:'forgot to put that little tongue away.'}};
 const OWN={marmalade:['box','zoom'],domino:['blep','biscuits'],patches:['upside','sneeze'],juno:['sing','talk'],duchess:['loaf','biscuits'],midnight:['ears','stare']};
-const quirksOf=id=>OWN[id]||(()=>{ const L=Object.keys(QUIRKS); let h=11; for(const c of id) h=(h*41+c.charCodeAt(0))%9973; const a=h%L.length; return [L[a],L[(a+1+(0|h/L.length)%(L.length-1))%L.length]]; })();
+const quirksOf=id=>OWN[id]||DEFS[id]?.quirks||(()=>{ const L=Object.keys(QUIRKS); let h=11; for(const c of id) h=(h*41+c.charCodeAt(0))%9973; const a=h%L.length; return [L[a],L[(a+1+(0|h/L.length)%(L.length-1))%L.length]]; })();
 const has2=(k,q)=>!k.kit&&!k.guest&&(k.quirks??=quirksOf(k.id)).includes(q), known=(id,q)=>!!save.quirks?.[id+'-'+q];
 const BOXY=['gifts','box','basket','hay','sled','pumpkinhouse'];
 let noticeT=15; // one discovery at a time, with a good while between them

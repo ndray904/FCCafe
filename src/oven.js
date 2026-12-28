@@ -37,7 +37,7 @@ let drawing=[], drawT=0; function drawLater(c,key,f,S=192){ // a menu opens at o
 const sketchLater=(c,id,f)=>drawLater(c,'tr-'+id,()=>treatPic(id,f)), picOf=(kind,pal=0)=>drawLater(el('canvas'),'_'+kind+pal,()=>snapThing(kind,pal)), wallPic=(kind,pal=0,art='')=>drawLater(el('canvas'),'wall-'+kind+pal+art,()=>snapWall(kind,pal,art));
 
 /* what everybody loves best */
-const DISH={marmalade:'pumpkin',domino:'fish',patches:'flower',juno:'tart',duchess:'macaron',midnight:'blue'}, dishOf=id=>{ if(DISH[id]) return DISH[id]; let h=7; for(const c of id) h=(h*31+c.charCodeAt(0))>>>0; return Object.keys(BAKES)[(h^h>>>9)%12]; };
+const DISH={marmalade:'pumpkin',domino:'fish',patches:'flower',juno:'tart',duchess:'macaron',midnight:'blue'}, dishOf=id=>{ if(DEFS[id]?.treat) return DEFS[id].treat; if(DISH[id]) return DISH[id]; let h=7; for(const c of id) h=(h*31+c.charCodeAt(0))>>>0; return Object.keys(BAKES)[(h^h>>>9)%12]; };
 const nameId=id=>save.names[id]||DEFS[id].name, listed=L=>L.length<2?L.join(''):L.slice(0,-1).join(', ')+' and '+L.at(-1);
 const fansOf=t=>Object.keys(save.cats).filter(id=>save.bake.fav[id]&&dishOf(id)==t);
 const tidyBake=o=>{ if(!o||typeof o!='object') return null; const t=k=>Object.hasOwn(BAKES,k); return {n:clamp(0|o.n,0,99999),by:Object.fromEntries(Object.entries(o.by&&typeof o.by=='object'?o.by:{}).filter(q=>t(q[0])).map(q=>[q[0],clamp(0|q[1],0,99999)])),fav:Object.fromEntries(Object.entries(o.fav&&typeof o.fav=='object'?o.fav:{}).filter(q=>Object.hasOwn(DEFS,q[0])).map(q=>[q[0],1])),case:(Array.isArray(o.case)?o.case:[]).filter(q=>t(q?.t)).slice(0,2).map(q=>({t:q.t,i:Object.hasOwn(ICINGS,q.i)?q.i:'',p:Object.hasOwn(TOPS,q.p)?q.p:''}))}; };

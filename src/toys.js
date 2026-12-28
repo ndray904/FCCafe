@@ -8,7 +8,7 @@ const TOYS={
  coil:{name:'Rainbow Coil',tip:'Tap a spot. It walks along, and down steps too.',r:.30,bounce:.05,drag:6},
  mouse:{name:'Wind-Up Mouse',tip:'Tap a spot to set it running.',r:.17,bounce:.25,drag:.4},
  bubbles:{name:'Bubbles',tip:'Tap anywhere to blow some.',lure:1}};
-const FAVE={marmalade:'yarn',domino:'spring',patches:'bubbles',juno:'wand',duchess:'coil',midnight:'mouse'}, faveOf=k=>FAVE[k.d.like||k.id]||'yarn';
+const FAVE={marmalade:'yarn',domino:'spring',patches:'bubbles',juno:'wand',duchess:'coil',midnight:'mouse'}, faveOf=k=>k.d.toy||FAVE[k.d.like||k.id]||'yarn';
 // a springy coil: a wire wound round a curve that can bend
 function wound(turns,R,wire,cols){ const n=turns*12, m=5, p=[],uv=[],no=[],ti=[],ix=[]; for(let i=0;i<=n;i++){ const t=i/n, a=t*turns*Math.PI*2, k=C(cols[Math.min(cols.length-1,0|t*cols.length)]); for(let j=0;j<m;j++){ const b=j/m*Math.PI*2, q=R+Math.cos(b)*wire; p.push((t-.5),Math.cos(a)*q,Math.sin(a)*q); uv.push(clamp(t+Math.sin(b)*wire*.9,0,1),0); no.push(Math.sin(b),Math.cos(b)*Math.cos(a),Math.cos(b)*Math.sin(a)); ti.push(k.r,k.g,k.b); } }
   for(let i=0;i<n;i++) for(let j=0;j<m;j++){ const a=i*m+j,b=i*m+(j+1)%m; ix.push(a,a+m,b,b,a+m,b+m); } const g=new THREE.BufferGeometry(); for(const [k,v,q] of [['position',p,3],['uv',uv,2],['normal',no,3],['tint',ti,3]]) g.setAttribute(k,new THREE.Float32BufferAttribute(v,q)); g.setIndex(ix); return g; }
