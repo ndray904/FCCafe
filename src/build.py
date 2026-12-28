@@ -103,14 +103,16 @@ r("van:`","""mackerel:`
     c=mix(c,uCol2,1.-smoothstep(-.36,-.22,q.y+.55*a*a-.02*sin(q.z*12.))); float ring=length(vec2(a-.43,(q.y-.085)*.88)); c=mix(c,uCol2,.80*(1.-smoothstep(.325,.375,ring))*(1.-.75*smoothstep(.22,.34,q.y))*smoothstep(.12,.22,a)*fr);
     /* one bold M: up from the inner brow, over a peak, and down to a point in the middle. Each peak runs on back over the crown. */
     vec2 P=vec2(a,q.y), A=vec2(.300,.370), B=vec2(.205,.615), D=vec2(0.,.430); float s1=clamp(dot(P-A,B-A)/dot(B-A,B-A),0.,1.), s2=clamp(dot(P-B,D-B)/dot(D-B,D-B),0.,1.), dm=min(length(P-A-s1*(B-A))-.018-.022*s1,length(P-B-s2*(D-B))-.038+.006*s2), k=(1.-smoothstep(0.,.016,dm))*step(.05,q.x);
-    float back=smoothstep(.57,.63,q.y+2.*max(0.,.22-q.x)); k=max(k,(1.-smoothstep(.026,.044,abs(a-.205-.10*(.61-q.y)*(1.-fr)-.012*sin(q.y*9.+q.x*7.))))*back*mix(.85,.45,smoothstep(.05,.35,q.x))*smoothstep(-.42,-.20,q.y));
+    /* behind the M, side by side lines run from the crown down to the neck */
+    float back=smoothstep(.60,.72,q.y+2.*max(0.,.20-q.x)), wv=.012*sin(q.y*19.+q.x*5.)+.07*(q.y-.4); vec3 L=abs(vec3(a-.068-wv*.4,a-.205-wv,a-.335-wv*1.5));
+    k=max(k,(1.-smoothstep(.026,.044,min(L.x,min(L.y,L.z+.006))))*back*mix(1.,.60,smoothstep(.10,.40,q.x))*smoothstep(-.52,-.32,q.y)); k=max(k,(1.-smoothstep(.022,.040,abs(a-.475-.10*sin(q.y*5.))))*(1.-fr)*smoothstep(-.45,-.25,q.y)*(1.-smoothstep(.35,.55,q.y)));
     float y1=q.y+.02-.26*(q.x-.2)+.025*sin(q.x*11.), w1=.030-.012*q.x; k=max(k,(1.-smoothstep(w1,w1+.018,min(abs(y1),abs(y1+.175)+.004)))*smoothstep(.62,.69,a+.05*q.x)*smoothstep(-.50,-.36,q.x));
     k=max(k,.22*(1.-smoothstep(.055,.085,abs(a-.10)))*smoothstep(-.14,-.04,q.y)*(1.-smoothstep(.22,.36,q.y))*fr); return mix(c,uCol3,k*.94);
   #elif PART==0
     float sg=q.z<0.?1.:0., v=abs(atan(q.z,q.y)), x=q.x*23.+1.1*sin(v*1.9+sg*.9)+.55*sin(q.x*6.+v*3.1+sg*2.), id=floor(x/6.2832+.25); vec3 c=mix(uCol,mix(uCol,uCol3,.30),1.-smoothstep(.25,1.25,v)); c=mix(c,uCol3,tk*.26);
     float b=smoothstep(2.30,2.62,v+.06*sin(q.x*13.)); c=mix(c,uCol2,b);
     float gap=sin(v*5.1+id*2.4+sg*1.7), k=smoothstep(.42+.34*smoothstep(.1,.9,gap),.78+.22*smoothstep(.1,.9,gap),sin(x)); k*=1.-smoothstep(.86,.98,gap)*smoothstep(.5,.8,v); k*=1.-.75*b;
-    k=max(k,1.-smoothstep(.13+.025*sin(q.x*21.),.22+.025*sin(q.x*21.),v)); k=max(k,.8*(1.-smoothstep(.035,.075,abs(v-.40-.04*sin(q.x*9.))))*smoothstep(-.1,.3,sin(q.x*15.+sg)));
+    float sd=.12+.25*smoothstep(-.92,-.50,q.x)*(1.-smoothstep(.10,.50,q.x))+.035*sin(q.x*19.+sg)+.02*sin(q.x*43.); k=max(k,1.-smoothstep(sd,sd+.09,v)); k=max(k,.9*(1.-smoothstep(.040,.085,abs(v-sd-.25-.03*sin(q.x*9.))))*smoothstep(-.55,-.10,sin(q.x*16.+sg*1.3))*(1.-smoothstep(.45,.62,q.x)));
     float ch=smoothstep(.70,.80,q.x-.30*q.y)*step(q.y,.6); k=mix(k,smoothstep(.55,.80,sin(q.y*13.+2.*abs(q.z)+.6)),ch); k*=smoothstep(-1.,-.90,q.x); c=mix(uCol,c,smoothstep(-1.,-.90,q.x)); return mix(c,uCol3,k*.93);
   #elif PART==2
     float e=sin(atan(q.y,q.z)+uID*2.), k=smoothstep(.30,.62,sin(u*26.+.9*e+uID)-.55*smoothstep(.55,.90,u)); return mix(mix(mix(uCol,uCol3,.16*(1.-u)),uCol2,smoothstep(.68,.95,u)*.45),uCol3,max(k*.92,tk*.2));
