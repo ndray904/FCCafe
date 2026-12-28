@@ -18,7 +18,7 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 - **An upstairs shaped like a cat's head**, with ears, whiskers, star wallpaper, little beds, a library and a window seat for watching the moon
 - **A soft brush**: pick a cat, the view comes close, and you brush its fur while it purrs. Every cat has a favorite spot to find
 - **Petting and slow blinks**: stroke any cat and it leans in and purrs. Every cat has a favorite place to be petted, and holding still gets you a slow blink, which is how cats say "I love you"
-- **Quirks and dreams**: every cat has two funny habits to notice, such as singing, sneezing twice or sleeping with one eye open. Sleeping cats dream about their own day: the toy they chased, a friend they saw, a treat you baked
+- **Quirks and dreams**: every cat has two funny habits to notice, such as singing, sneezing twice or wiggling both ears while asleep. Sleeping cats dream about their own day: the toy they chased, a friend they saw, a treat you baked
 - **Outfits**: scarves, bows, bandanas, bell collars, flower garlands and three sweaters, in a few colors each. Buy one in the Shop and any cat can wear it, together with a hat. Clothes bend with the body, and front pieces hang and swing as a cat walks
 - **Six toys to play with together**: a Yarn Ball, Fish Wand, Bouncy Spring, Rainbow Coil, Wind-Up Mouse and Bubbles. Sometimes a cat brings one back to you
 - **Things to arrange** in the cafe, play room and garden, each in three colors
@@ -86,6 +86,7 @@ python3 src/build.py
 | `src/style.py` | The art style: warm outlines, soft shading, highlights and wallpaper |
 | `src/seasons.js` | Seasonal decorations and hats |
 | `src/outfits.js` | Outfits: the clothes, how they hang and swing, the Shop shelf and the wardrobe |
+| `src/gifts.js` | The 24 keepsakes, and their album pictures |
 | `src/petting.js` | Petting, purring and slow blinks |
 | `src/quirks.js` | Quirks, and the small memories that dreams are made of |
 | `src/trims.js` | The little details on furniture and decorations |

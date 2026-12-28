@@ -9,9 +9,9 @@ const QUIRKS={ // row: how My Cafe tells it. saw: how the diary does
   loaf:{row:'Folds into a perfect loaf',saw:'folded up into a perfect loaf. Not a paw in sight.'},
   biscuits:{row:'Makes biscuits on everything',saw:'made biscuits on the spot for no reason at all.'},
   stare:{row:'Stares at things nobody else can see',saw:'stared very hard at nothing at all. Something may have been there.'},
-  eye:{row:'Sleeps with one eye open',saw:'was fast asleep, with one eye open. Just in case.'},
+  ears:{row:'Wiggles both ears while asleep',saw:'wiggled both ears, fast asleep. It must have been a good dream.'},
   blep:{row:'Forgets to put that tongue away',saw:'forgot to put that little tongue away.'}};
-const OWN={marmalade:['box','zoom'],domino:['blep','biscuits'],patches:['upside','sneeze'],juno:['sing','talk'],duchess:['loaf','biscuits'],midnight:['eye','stare']};
+const OWN={marmalade:['box','zoom'],domino:['blep','biscuits'],patches:['upside','sneeze'],juno:['sing','talk'],duchess:['loaf','biscuits'],midnight:['ears','stare']};
 const quirksOf=id=>OWN[id]||(()=>{ const L=Object.keys(QUIRKS); let h=11; for(const c of id) h=(h*41+c.charCodeAt(0))%9973; const a=h%L.length; return [L[a],L[(a+1+(0|h/L.length)%(L.length-1))%L.length]]; })();
 const has2=(k,q)=>!k.kit&&!k.guest&&(k.quirks??=quirksOf(k.id)).includes(q), known=(id,q)=>!!save.quirks?.[id+'-'+q];
 const BOXY=['gifts','box','basket','hay','sled','pumpkinhouse'];
@@ -25,7 +25,7 @@ const ACTS={ // the habits a cat goes out of its way for
   *sneeze(k){ return calmSpot(k,'sneeze'); }, *sing(k){ return calmSpot(k,'sing'); }, *stare(k){ return calmSpot(k,'stare'); }, *biscuits(k){ return calmSpot(k,'biscuits'); },
   *upside(k){ if(!SURF[k.at].area||SURF[k.at].side=='out'&&(sky.rain>.3||night>.5)) return false; const q=nestle(k,k.at,k.pos.x,k.pos.z,restYaw(),['belly'],0,true); return q.cost<1.2&&start(k,{kind:'nap',spot:q,fix:1}); },
   *loaf(k){ if(SURF[k.at].side=='out'&&sky.rain>.3) return false; const q=nestle(k,k.at,k.pos.x,k.pos.z,restYaw(),['loaf'],0); return q.pose=='loaf'&&q.cost<1.2&&start(k,{kind:'rest',spot:q,fix:1}); },
-  *eye(k){ return yield* bedtime(k); }, *talk(k){ return yield* bedtime(k); }};
+  *ears(k){ return yield* bedtime(k); }, *talk(k){ return yield* bedtime(k); }};
 function* bedtime(k){ const L=OFFERS.filter(o=>o.kind=='nap'&&SURF[o.on].side!='out'&&!crowded(k,o.on,o.x,o.z)).sort((a,b)=>Math.hypot(a.x-k.pos.x,surfY(a.on)-k.pos.y,a.z-k.pos.z)-Math.hypot(b.x-k.pos.x,surfY(b.on)-k.pos.y,b.z-k.pos.z)+rnd(-3,3)); for(const o of L.slice(0,4)){ yield; if(send(k,o.on,o.x,o.z,{kind:o.kind,yaw:o.yaw,key:o.key,on:o.it})) return true; } return false; }
 function calmSpot(k,kind){ if(SURF[k.at].side=='out'&&sky.rain>.3) return false; return start(k,{kind,...(kind=='stare'?{yaw:-1.57+rnd(.9,1.4)*(Math.random()<.5?1:-1)}:{})}); }
 function* zoomOff(k){ const A=SURF[k.at].area?k.at:null; if(!A||play.on||party){ k.zoom=0; return false; } for(let i=0;i<16;i++){ yield; const a=rnd(0,6.28), r=rnd(3.2,6.5), x=k.pos.x+Math.cos(a)*r, z=k.pos.z+Math.sin(a)*r*.7; if(open(A,x,z,.45)&&!onMat(A,x,z,.9)&&send(k,A,x,z,{kind:'zoom',hurry:3.1,fix:1,say:'zoom',spot:{x,z,yaw:Math.atan2(-(z-k.pos.z),x-k.pos.x),pose:'stand',cost:0}})) return true; } return false; }
@@ -44,7 +44,7 @@ let tongueG; function quirkAct(k,t,dt){ if(k.kit||k.guest) return null; if(k.qui
   if(has2(k,'blep')){ const on=still&&['rest','watch','loaf','nap','sun','gaze','lookout','snuggle','hello','visit'].includes(a.kind)&&(a.t+k.i*3)%17>4&&c.gape<.12&&!a.knead; k.blep=damp(k.blep||0,on?1:0,9,dt); if(k.blep>.02&&!c.blep){ c.blep=part(tongueG??=new THREE.SphereGeometry(1,14,10),'flat','#ff8fa3',{line:false}); c.blep.position.copy(c.jaw.position); c.head.add(c.blep); } if(c.blep){ c.blep.visible=k.blep>.02&&c.gape<.12; c.blep.scale.set(.045,.075*k.blep,.062); c.blep.position.y=c.jaw.position.y+.005-.050*k.blep; } if(on&&k.blep>.9&&petSize(k)>24&&Math.cos(k.yaw+(c.turn||0)+Math.PI/2+look.x)>.45) noticed(k,'blep'); }
   if(still&&a.boxed&&a.t>2&&has2(k,'box')) noticed(k,'box',a.boxed?'found the '+a.boxed.def.name+', and '+QUIRKS.box.saw:'');
   if(k.zoom>0&&k.todo.length&&k.zoom<3) noticed(k,'zoom'); if(still&&k.p=='loaf'&&a.kind!='read'&&a.t>3&&has2(k,'loaf')) noticed(k,'loaf'); if(sl&&k.p=='belly'&&k.lie>.9&&has2(k,'upside')) noticed(k,'upside');
-  if(sl&&a.t>3&&has2(k,'eye')&&k.p!='belly'){ const s=Math.sign((camera.position.x-k.pos.x)*Math.sin(k.yaw)+(camera.position.z-k.pos.z)*Math.cos(k.yaw))||1; r={eye:s,half:.50+.12*Math.sin(t*.6),shut:.97*smoothstep(a.t,3,5)*(1-smoothstep(a.t,a.dur-1.5,a.dur-.5))}; if(a.t>5&&petSize(k)>24) noticed(k,'eye'); }
+  if(sl&&a.t>3&&has2(k,'ears')){ const u=(a.t+k.i*2)%6.5; if(u<1.5) r={flat:.62*Math.sin(u/1.5*Math.PI)*(.5-.5*Math.cos(u*25)),shut:1}; if(a.t>5&&u>.7&&u<1.5&&petSize(k)>24) noticed(k,'ears'); }
   if(sl&&a.t>4&&has2(k,'talk')){ if((k.talkT=(k.talkT??rnd(2,6))-dt)<0){ k.talkT=rnd(8,15); k.talk=1.5; k.said2=0; } if(k.talk>0){ k.talk-=dt; if(k.talk<1.5-.75*k.said2&&k.said2<2){ k.said2++; murmur(k,pick(['mrrp','mew','prrt','mip','brrp'])+(k.said2==2?'…':'')); chirp('meow',k.pos,voiceOf(k)*rnd(1.05,1.3),.45); } r={...r,gape:.28*Math.abs(Math.sin(k.talk*4.2)),shut:1}; if(k.said2>1) noticed(k,'talk'); } }
   return r; }
 function quirkRow(id){ const L=quirksOf(id), K=L.filter(q=>known(id,q)); return K.length?'Quirks: '+K.map((q,i)=>i?QUIRKS[q].row[0].toLowerCase()+QUIRKS[q].row.slice(1):QUIRKS[q].row).join(', and ')+'.'+(K.length<L.length?' There is one more to notice.':''):'Quirks: watch closely to find out.'; }
