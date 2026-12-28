@@ -128,10 +128,12 @@ body:not(.compact).open #cam{right:448px}body:not(.compact).open #purse{display:
 #meet div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
 .good canvas,.row canvas{object-fit:cover}
 .aisles.two{grid-template-columns:1fr 1fr}
-.compact .catrow{grid-template-columns:72px minmax(0,1fr)}.compact .catrow canvas{width:72px;height:72px;align-self:start}.compact .catrow>div:last-child{grid-column:2}
+.catrow{grid-template-columns:72px minmax(0,1fr)}.row.catrow canvas{width:72px;height:72px;align-self:start}.row.catrow>div:last-child{grid-column:2;flex-wrap:wrap}
 .row small{display:block;line-height:1.35}
 #mine,#views .btn{position:relative}
 .waiting #mine::after,.waiting [data-view=garden]::after{content:'';position:absolute;top:3px;right:5px;width:13px;height:13px;border-radius:50%;background:#ff7f9f;border:2.5px solid var(--paper)}
+@media(max-width:980px){body:not(.compact).sheet #views,body:not(.compact).sheet #cam{opacity:0;pointer-events:none}}
+@media(max-width:940px){body:not(.compact).sheet #bar{opacity:0;pointer-events:none}}
 /* ---------- menus: the same as Friendly Fish Tank, with a compact layout for small screens ---------- */
 #bar .btn svg{display:none}
 #mood{padding:0;overflow:hidden;display:flex;flex-direction:column}
