@@ -128,6 +128,14 @@ body:not(.compact).open #cam{right:448px}body:not(.compact).open #purse{display:
 #meet p{margin:0;line-height:1.35}
 #meet .kind{font-weight:700;color:#a82f53}
 #meet div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+#order{position:fixed;inset:0;z-index:7;display:grid;place-items:center;padding:16px;background:#3a1d3f66;overflow:auto}
+#order article{display:grid;justify-items:center;gap:6px;width:min(380px,100%);padding:22px 22px 18px;border-radius:30px;background:var(--paper);text-align:center}
+#order canvas{width:170px;height:170px;border-radius:40px;background:#e4d4fb}
+#order h2{margin:6px 0 0;font-size:27px;line-height:1.1;font-weight:800}
+#order p{margin:0;line-height:1.35}
+#order .kind{font-weight:700;color:#a82f53}
+#order div{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+#order{place-items:end center;background:#3a1d3f2e}#order article{width:min(440px,100%);padding:16px 18px 16px;gap:4px}#order canvas{width:120px;height:120px}#order .about{font-size:20px;font-weight:700}#order .hint{opacity:.8}#order .dishes{margin-top:6px}#order .dishes .btn{display:grid;justify-items:center;gap:2px;padding:6px 10px 8px;border-radius:22px;position:relative;line-height:1.15;flex:1 1 130px;max-width:190px}#order .dishes canvas{width:84px;height:84px;border-radius:18px;background:#fffaf2}#order .dishes .hrt{position:absolute;top:4px;right:8px;font-style:normal;color:#e2557f;font-size:20px}#order .dishes:empty{display:none}.ordering [data-view=cafe]::after{content:'';position:absolute;top:3px;right:5px;width:13px;height:13px;border-radius:50%;background:#ff7f9f;border:2.5px solid var(--paper)}
 .good canvas,.row canvas{object-fit:cover}
 .aisles.two{grid-template-columns:1fr 1fr}
 .catrow{grid-template-columns:72px minmax(0,1fr)}.row.catrow canvas{width:72px;height:72px;align-self:start}.row.catrow>div:last-child{grid-column:2;flex-wrap:wrap}
@@ -197,7 +205,7 @@ body:not(.compact).open #cam{right:448px}body:not(.compact).open #purse{display:
 .compact #mood header .btn{font-size:16px;padding:4px 9px}
 #mood [data-part=sound] h2:first-child{margin-top:0}#mood #feelpart{margin-top:22px}
 @media (max-width:389px){.compact #views .btn{padding:4px 5.5px;font-size:14px}.compact #views{left:6px;gap:0}.compact #purse{right:6px}}.tiny #views .btn{padding:4px 3.5px;font-size:12.5px}.tiny #purse{padding:6px 8px 6px 6px;font-size:15px}
-@media(max-height:480px){#meet article{grid-template-columns:auto 1fr;justify-items:start;text-align:left;width:min(560px,100%)}#meet canvas{width:130px;height:130px;grid-row:span 4}#meet div{margin-top:4px}}
+@media(max-height:480px){#order article{grid-template-columns:auto 1fr auto;justify-items:start;text-align:left;width:min(700px,100%);padding:10px 14px}#order>article>canvas{width:84px;height:84px;grid-row:span 4}#order .dishes{grid-column:3;grid-row:1/span 4;margin:0;flex-wrap:nowrap}#order .dishes canvas{width:60px;height:60px}#order .dishes .btn{flex:0 0 120px}#order .acts{grid-column:1/-1;margin-top:4px;justify-self:center}}@media(max-height:480px){#meet article{grid-template-columns:auto 1fr;justify-items:start;text-align:left;width:min(560px,100%)}#meet canvas{width:130px;height:130px;grid-row:span 4}#meet div{margin-top:4px}}
 .aisles.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .breeds{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
 .breeds article{display:flex;flex-direction:column;gap:4px;background:#fffdf6;border:2px solid #f0dcec;border-radius:18px;padding:8px;min-width:0}
@@ -278,7 +286,7 @@ body:not(.compact).open #cam{right:448px}body:not(.compact).open #purse{display:
 #body,#mood,.page.cover{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='150' height='150'%3E%3Cg fill='%23faf0fa'%3E%3Cg id='p'%3E%3Cpath d='M30 44c-9 0-15 7-14 13 1 7 8 6 14 5 6 1 13 2 14-5 1-6-5-13-14-13z'/%3E%3Cellipse cx='14' cy='41' rx='4.5' ry='6'/%3E%3Cellipse cx='24' cy='33' rx='4.8' ry='6.5'/%3E%3Cellipse cx='36' cy='33' rx='4.8' ry='6.5'/%3E%3Cellipse cx='46' cy='41' rx='4.5' ry='6'/%3E%3C/g%3E%3Cuse href='%23p' transform='translate(78 70) rotate(18 30 48)'/%3E%3C/g%3E%3C/svg%3E")}
 .page.cover{background-blend-mode:multiply}
 #bar,#views,#cam,#purse,#edit,#toys{box-shadow:0 0 0 2.5px #e7cfe9,0 4px 14px #7a3f6326}
-#panel,#mood,#meet article,#shot>*{box-shadow:0 0 0 2.5px #e7cfe9,0 6px 26px #7a3f6333}
+#panel,#mood,#meet article,#order article,#shot>*{box-shadow:0 0 0 2.5px #e7cfe9,0 6px 26px #7a3f6333}
 .hot{box-shadow:inset 0 2px 0 #ffffff66,inset 0 -2px 0 #e0709566}
 .good canvas,.breeds canvas,.row canvas{box-shadow:0 0 0 2px #ead9f6}
 input[type=range]{-webkit-appearance:none;appearance:none;background:none;height:44px}
@@ -429,4 +437,5 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 <div id="diary" role="dialog" aria-modal="true" aria-label="Cafe diary" hidden><div id="book"><div id="pages" tabindex="-1"></div><nav><button class="btn turn" id="dprev" aria-label="Earlier page">‹</button><span id="dwhere"></span><button class="btn turn" id="dnext" aria-label="Later page">›</button><button class="btn" id="dx" aria-label="Close the diary">×</button></nav></div></div>
 <div id="party" role="dialog" aria-modal="true" aria-label="Birthday" hidden><article><canvas width="192" height="192" aria-hidden="true"></canvas><h2></h2><div class="when"><select id="bmonth" aria-label="Month"></select><select id="bday" aria-label="Day"></select></div><p class="about"></p><div class="go"><button class="btn hot" id="pcake">Bake a Cake</button><button class="btn" id="pplain">Party Without Cake</button></div><button class="btn" id="partyx" aria-label="Close">×</button></article></div>
 <div id="design" role="dialog" aria-modal="true" aria-label="Design your cat" hidden><div id="dview"><canvas id="dshot" aria-label="Your photo. Tap it to pick a color."></canvas><div id="dcat" role="img" aria-label="Your cat. Drag to turn it."></div><button class="btn" id="dzx" aria-label="Close">×</button><div id="dzact"><button class="btn" id="dzpose">Pose</button><button class="btn" id="dzundo" disabled>Undo</button></div><p id="dznote" role="status" hidden></p></div><div id="dsheet"><button class="btn" id="dzphoto">Start From a Photo</button><input type="file" id="dzfile" accept="image/*" hidden><nav id="dtabs" role="tablist"></nav><div id="dbody"></div><footer><button class="btn hot" id="dzdone">Bring Them Home</button></footer></div></div>
+<div id="order" role="dialog" aria-modal="true" aria-label="Take an order" hidden><article><canvas width="192" height="192" aria-hidden="true"></canvas><h2></h2><p class="kind"></p><p class="about"></p><p class="hint"></p><div class="dishes" role="group" aria-label="Fresh today"></div><div class="acts"><button class="btn" id="orderx">In a Moment</button><button class="btn hot" id="orderbake">Bake Something</button><button class="btn" id="orderstay">Ask Them To Stay</button></div></article></div>
 <div id="meet" role="dialog" aria-modal="true" aria-label="A new cat at the gate" hidden><article><canvas width="192" height="192" aria-hidden="true"></canvas><h2></h2><p class="kind"></p><p class="about"></p><div><button class="btn" id="later">Not Today</button><button class="btn hot" id="welcome">Welcome In</button></div></article></div>

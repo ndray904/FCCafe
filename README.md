@@ -19,6 +19,7 @@ Open `index.html` in a recent browser. There's nothing to install, but you need 
 - **A soft brush**: pick a cat, the view comes close, and you brush its fur while it purrs. Every cat has a favorite spot to find
 - **Petting and slow blinks**: stroke any cat and it leans in and purrs. Every cat has a favorite place to be petted, and holding still gets you a slow blink, which is how cats say "I love you"
 - **Quirks and dreams**: every cat has two funny habits to notice, such as singing, sneezing twice or wiggling both ears while asleep. Sleeping cats dream about their own day: the toy they chased, a friend they saw, a treat you baked
+- **Cat customers**: cats come up the flower path, take a stool and order a treat. Serve something from the case or bake it fresh, and one of your own cats carries it over on their head. Nobody gets impatient, and anything makes them happy. Regulars have a usual, and may want to move in
 - **Call a cat**: tap the bell, pick a face, and they come over to say hello. Cats who know you well come right away. Others like to think about it first
 - **Little stories**: sharing a box, a cupcake heist, a flower for a friend, a parade, hide and seek, and tucking in a sleepy friend. They happen by themselves, and the diary remembers them
 - **Bring in your own cat**: design a cat by coat, colors, markings, eyes, shape, personality and habits, with a live preview. Or start from a photo and tap the fur, eyes and nose to match their colors. There are 13 coats, including marbled and mackerel tabby. The photo stays on the device. Your cat then arrives at the garden gate
@@ -83,6 +84,7 @@ python3 src/build.py
 | `src/decor.js` | Wall pieces, photos in frames, wallpaper and the face-on wall view |
 | `src/joys.js` | Birthdays, keepsakes and kitten days |
 | `src/stories.js` | Little stories the cats act out, and calling a cat over |
+| `src/customers.js` | Cat customers: the flower path, orders, serving, tips and the guest book |
 | `src/oven.js` | The oven, treats, baking steps and favorite treats |
 | `src/moments.js` | Cat piles, kneading, washing friends, dreams and swinging plants |
 | `src/cozy.js` | The living counter, the door bell and rainy days |
